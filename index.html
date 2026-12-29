@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
 
 <meta charset="utf-8">
@@ -84,8 +83,7 @@ main{
   pointer-events:none;
   user-select:none;
   border-inline:6px solid;
-  border-image:
-  linear-gradient(
+  border-image:linear-gradient(
     155deg,
     #1662be,
     #fff,
@@ -338,33 +336,7 @@ video{
   min-height:2.8em;
 }
 
-hr{
-  margin:20px 0 12px;
-  border:0;
-  border-top:1px solid #c6daed;
-}
-
-label span{
-  font-weight:400;
-  color:#526c91;
-  font-size:.85rem;
-}
-
-#choices{
-  display:grid;
-  gap:5px;
-  max-height:18svh;
-  overflow:auto;
-  margin-bottom:6px;
-}
-
-#choices button{
-  overflow-wrap:anywhere;
-  white-space:normal;
-}
-
-
-/* MOBILE RESPONSIVE */
+/* MOBILE OPTIMIZATION */
 
 @media(max-width:820px){
 
@@ -395,8 +367,7 @@ label span{
 
 }
 
-
-/* SCRATCH CARD */
+/* SCRATCH CARD SCREEN */
 
 .won #panel{
   padding:0;
@@ -430,20 +401,12 @@ label span{
   pointer-events:none;
 }
 
-#brand,
-#title,
-#saved,
-#hint,
-#actions,
-#prize,
-#foil{
+#brand,#title,#saved,#hint,
+#actions,#prize,#foil{
   position:absolute;
 }
 
-#brand,
-#title,
-#saved,
-#hint{
+#brand,#title,#saved,#hint{
   width:100%;
   left:0;
   margin:0;
@@ -482,7 +445,6 @@ label span{
   line-height:1.2;
   text-shadow:0 3px 8px #03174859;
 }
-
 
 /* LOADING ANIMATION */
 
@@ -566,8 +528,7 @@ label span{
   padding:0 4%;
 }
 
-
-/* NEW PREMIUM COUPON */
+/* COUPON DESIGN */
 
 #prize{
   inset:0 0 auto;
@@ -592,9 +553,6 @@ label span{
   inset:auto 6% 3.3%;
 }
 
-
-/* DOWNLOAD COUPON BUTTON */
-
 #download{
   display:flex;
   align-items:center;
@@ -613,8 +571,8 @@ label span{
     #003a9a
   );
   box-shadow:
-    inset 0 1px #a7e1ff45,
-    0 5px 15px #00123a80;
+  inset 0 1px #a7e1ff45,
+  0 5px 15px #00123a80;
   text-decoration:none;
 }
 
@@ -622,21 +580,17 @@ label span{
   filter:brightness(1.1);
 }
 
-#download:active{
-  transform:scale(.98);
-}
-
 #download:focus-visible{
   outline:3px solid #ffeeb4;
   outline-offset:3px;
 }
 
-
-/* GOLD REVEAL ANIMATION */
+#download:active{
+  transform:scale(.98);
+}
 
 #prize:not(.restored){
-  animation:win .46s
-  cubic-bezier(.2,.85,.35,1.18) both;
+  animation:win .46s cubic-bezier(.2,.85,.35,1.18) both;
 }
 
 #prize:not(.restored):after{
@@ -654,24 +608,19 @@ label span{
 }
 
 @keyframes win{
-
   from{
     opacity:0;
     transform:scale(.82);
   }
-
 }
 
 @keyframes glint{
-
   from{
     transform:translateX(-75%);
   }
-
   to{
     transform:translateX(75%);
   }
-
 }
 
 #burst{
@@ -694,6 +643,31 @@ label span{
     display:none;
   }
 
+}
+
+hr{
+  margin:20px 0 12px;
+  border:0;
+  border-top:1px solid #c6daed;
+}
+
+label span{
+  font-weight:400;
+  color:#526c91;
+  font-size:.85rem;
+}
+
+#choices{
+  display:grid;
+  gap:5px;
+  max-height:18svh;
+  overflow:auto;
+  margin-bottom:6px;
+}
+
+#choices button{
+  overflow-wrap:anywhere;
+  white-space:normal;
 }
 
 </style>
@@ -721,6 +695,8 @@ label span{
 
 <h1>Scratch <em>&amp; Win</em></h1>
 
+<!-- CUSTOMER NAME -->
+
 <label for="customer">Customer Name</label>
 
 <div class="box">
@@ -733,6 +709,8 @@ label span{
 >
 
 </div>
+
+<!-- CUSTOMER MOBILE -->
 
 <label for="mobile">Customer Mobile Number</label>
 
@@ -752,6 +730,8 @@ label span{
 
 </div>
 
+<!-- BILL AMOUNT -->
+
 <label for="amount">Bill Amount</label>
 
 <div class="box">
@@ -767,6 +747,8 @@ label span{
 >
 
 </div>
+
+<!-- BILL PHOTO -->
 
 <div class="label">Upload Bill Photo</div>
 
@@ -813,6 +795,8 @@ Gallery
 
 </div>
 
+<!-- MANDATORY IMEI -->
+
 <label for="serial">
 
 IMEI / Serial Number
@@ -838,9 +822,7 @@ IMEI / Serial Number
 </div>
 
 <button type="button" id="check">
-
 Check
-
 </button>
 
 <button type="button" id="scan">
@@ -873,6 +855,8 @@ Category
 
 <hr>
 
+<!-- OPTIONAL DEALER MOBILE -->
+
 <label for="dealer">
 
 Dealer Mobile No.
@@ -899,17 +883,14 @@ Dealer Mobile No.
 <p id="dealerName" role="status"></p>
 
 <button id="send">
-
 Submit &amp; Get Scratch Card
-
 </button>
 
 <p role="status" id="msg"></p>
 
 </form>
 
-
-<!-- SCRATCH AND REWARD SCREEN -->
+<!-- SCRATCH CARD -->
 
 <div id="card" hidden>
 
@@ -917,15 +898,13 @@ Submit &amp; Get Scratch Card
   id="scene"
   width="840"
   height="1000"
-  aria-hidden="true">
-</canvas>
+  aria-hidden="true"
+></canvas>
 
 <div id="brand">SAMSUNG</div>
 
 <h1 id="title" tabindex="-1">
-
 Scratch &amp; Win
-
 </h1>
 
 <div id="loading" role="status" hidden>
@@ -941,9 +920,7 @@ Loading
 </div>
 
 <div id="saved" role="status" hidden>
-
 ✓ Entry confirmed
-
 </div>
 
 <button
@@ -951,11 +928,10 @@ Loading
   type="button"
   aria-label="Scratch here or press Enter to reveal"
   hidden
-  disabled>
-</button>
+  disabled
+></button>
 
-
-<!-- HD COUPON -->
+<!-- CASHBACK COUPON -->
 
 <div id="prize" aria-live="polite" hidden>
 
@@ -963,25 +939,22 @@ Loading
   id="ticket"
   width="1260"
   height="1260"
-  aria-hidden="true">
-</canvas>
+  aria-hidden="true"
+></canvas>
 
 <span class="sr">
 
-You won! Cashback
+You won!
 
-<strong id="amountWon"></strong>
+Cashback <strong id="amountWon"></strong>.
 
-Coupon code
-
-<span id="coupon"></span>
+Coupon code <span id="coupon"></span>
 
 </span>
 
 </div>
 
 <p id="hint" role="status"></p>
-
 
 <!-- ONLY DOWNLOAD BUTTON -->
 
@@ -990,12 +963,11 @@ Coupon code
 <a
   id="download"
   download
-  aria-describedby="amountWon coupon">
+  aria-describedby="amountWon coupon"
+>
 
 <svg viewBox="0 0 24 24" aria-hidden="true">
-
 <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
-
 </svg>
 
 Download Coupon
@@ -1012,8 +984,7 @@ Download Coupon
 
 <canvas id="burst" aria-hidden="true" hidden></canvas>
 
-
-<!-- CAMERA DIALOG -->
+<!-- CAMERA WINDOW -->
 
 <dialog id="cam" aria-labelledby="cameraTitle">
 
@@ -1039,153 +1010,137 @@ Download Coupon
 
 </dialog>
 
-
 <script>
 
 /* ==========================================
-   GOOGLE APPS SCRIPT WEB APP URL
+   GOOGLE APPS SCRIPT URL
 ========================================== */
 
-const API =
-"https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec";
+const API="https://script.google.com/a/macros/ganpatiweb.in/s/AKfycbxs9n2Z3E3ZEr9mnj2d5CyVFQUfUTyq5AErJ8n3v79tU83swmwbYoxF0dDLhvyc3rpvsw/exec";
 
+const $=id=>document.getElementById(id);
 
-/* ==========================================
-   MAIN VARIABLES
-========================================== */
+const form=$("entry");
+const msg=$("msg");
+const sn=$("serial");
+const dealer=$("dealer");
 
-const $ = id => document.getElementById(id);
+const cam=$("cam");
+const video=$("video");
+const guide=$("guide");
+const statusLine=$("status");
 
-const form = $("entry");
-const msg = $("msg");
-const sn = $("serial");
-const dealer = $("dealer");
+const foil=$("foil");
+const card=$("card");
+const prize=$("prize");
+const burst=$("burst");
+const loading=$("loading");
 
-const cam = $("cam");
-const video = $("video");
-const guide = $("guide");
-const statusLine = $("status");
+const KEY="siv27:v5:"+location.pathname;
 
-const foil = $("foil");
-const card = $("card");
-const prize = $("prize");
-const burst = $("burst");
-const loading = $("loading");
+const wait=ms=>
+  new Promise(resolve=>setTimeout(resolve,ms));
 
-const KEY = "siv27:v5:" + location.pathname;
+const key=v=>v.trim().toUpperCase();
 
-const wait = ms =>
-  new Promise(resolve => setTimeout(resolve, ms));
-
-const key = v => v.trim().toUpperCase();
-
-const validID = v =>
+const validID=v=>
   /^[A-Z0-9][A-Z0-9._/-]{0,63}$/.test(v);
 
-let rid = crypto.randomUUID();
+let rid=crypto.randomUUID();
 
-let blocked = false;
-let invoice = "";
-let busy = false;
+let blocked=false;
+let invoice="";
+let busy=false;
 
-let receipt = null;
-let cleared = false;
-let version = 0;
-
+let receipt=null;
+let cleared=false;
+let version=0;
 let debounce;
-let session = 0;
+let session=0;
 let worker;
 
 let dealerTimer;
-let dealerSeq = 0;
-
+let dealerSeq=0;
 
 /* ==========================================
-   STATUS MESSAGE
+   BASIC FUNCTIONS
 ========================================== */
 
-function note(el, text, style = "bad") {
+function note(el,text,style="bad"){
 
-  el.textContent = text;
-
-  el.className = style;
+  el.textContent=text;
+  el.className=style;
 
 }
 
+function lock(state){
 
-function lock(state) {
-
-  busy = state;
+  busy=state;
 
   form.querySelectorAll("input,button")
-    .forEach(el => el.disabled = state);
+    .forEach(el=>el.disabled=state);
 
-  $("send").disabled = state || blocked;
+  $("send").disabled=state||blocked;
 
 }
 
-
 /* ==========================================
-   GOOGLE SHEET CONNECTION
+   GOOGLE SHEET API
 ========================================== */
 
-async function api(data) {
+async function api(data){
 
-  const ctl = new AbortController();
+  const ctl=new AbortController();
 
-  const save = data.action === "submit";
+  const save=data.action==="submit";
 
-  const timer = setTimeout(
-    () => ctl.abort(),
-    save ? 75000 : 22000
+  const timer=setTimeout(
+    ()=>ctl.abort(),
+    save?75000:22000
   );
 
-  try {
+  try{
 
-    const res = await fetch(API, {
+    const res=await fetch(API,{
 
-      method: "POST",
+      method:"POST",
 
-      credentials: "omit",
+      credentials:"omit",
 
-      signal: ctl.signal,
+      signal:ctl.signal,
 
-      headers: {
-        "Content-Type": "text/plain;charset=UTF-8"
+      headers:{
+        "Content-Type":"text/plain;charset=UTF-8"
       },
 
-      body: JSON.stringify({
-        version: 5,
+      body:JSON.stringify({
+        version:5,
         ...data
       })
 
     });
 
-    if (!res.ok) {
-      throw Error();
-    }
+    if(!res.ok)throw Error();
 
-    const r = await res.json();
+    const r=await res.json();
 
-    if (r.version !== 5) {
-      throw Error();
-    }
+    if(r.version!==5)throw Error();
 
     return r;
 
-  } catch {
+  }catch{
 
     return {
 
-      ok: false,
+      ok:false,
 
-      error: save
-        ? "Save not confirmed. Retry without changing details."
-        : "Could not verify. Please retry."
+      error:save
+        ?"Save not confirmed. Retry without changing details."
+        :"Could not verify. Please retry."
 
     };
 
-  } finally {
+  }finally{
 
     clearTimeout(timer);
 
@@ -1193,55 +1148,57 @@ async function api(data) {
 
 }
 
-
 /* ==========================================
-   AUTOMATIC DEALER NAME
+   AUTO DEALER NAME
 ========================================== */
 
-function autoDealer() {
+function autoDealer(){
 
   clearTimeout(dealerTimer);
 
-  const mobile = dealer.value.trim();
+  const mobile=dealer.value.trim();
 
-  const seq = ++dealerSeq;
+  const seq=++dealerSeq;
 
-  const el = $("dealerName");
+  const el=$("dealerName");
 
-  note(el, "");
+  note(el,"");
 
-  if (!/^[6-9]\d{9}$/.test(mobile)) {
+  if(!/^[6-9]\d{9}$/.test(mobile))
     return;
-  }
 
-  dealerTimer = setTimeout(async () => {
+  dealerTimer=setTimeout(async()=>{
 
-    note(el, "Checking dealer…", "");
+    note(el,"Checking dealer…","");
 
-    const r = await api({
+    const r=await api({
 
-      action: "dealer",
+      action:"dealer",
 
-      dealerMobile: mobile
+      dealerMobile:mobile
 
     });
 
-    if (
-      seq !== dealerSeq ||
-      mobile !== dealer.value.trim()
-    ) {
+    if(
+      seq!==dealerSeq||
+      mobile!==dealer.value.trim()
+    ){
       return;
     }
 
-    if (!r.ok) {
+    if(!r.ok){
 
-      note(el, r.error);
+      note(el,r.error);
 
-    } else if (r.name) {
+    }else if(r.name){
 
-      note(el, "✓ Dealer · " + r.name, "good");
+      note(
+        el,
+        "✓ Dealer · "+r.name,
+        "good"
+      );
 
-    } else {
+    }else{
 
       note(
         el,
@@ -1251,45 +1208,43 @@ function autoDealer() {
 
     }
 
-  }, 350);
+  },350);
 
 }
-
 
 /* ==========================================
    SERIAL NUMBER CHECK
 ========================================== */
 
-function clearMatch() {
+function clearMatch(){
 
   clearTimeout(debounce);
 
   version++;
 
-  blocked = false;
+  blocked=false;
 
-  $("send").disabled = busy;
+  $("send").disabled=busy;
 
-  $("info").hidden = true;
+  $("info").hidden=true;
 
-  note(statusLine, "");
+  note(statusLine,"");
 
-  msg.textContent = "";
+  msg.textContent="";
 
 }
 
-
-function problem(r) {
+function problem(r){
 
   clearMatch();
 
-  if (r.tag === "DUPLICATE") {
+  if(r.tag==="DUPLICATE"){
 
-    sn.value = r.serial;
+    sn.value=r.serial;
 
-    blocked = true;
+    blocked=true;
 
-    $("send").disabled = true;
+    $("send").disabled=true;
 
     note(
       statusLine,
@@ -1298,39 +1253,41 @@ function problem(r) {
     );
 
     statusLine.scrollIntoView({
-      block: "center"
+      block:"center"
     });
 
-  } else {
+  }else{
 
     note(
       statusLine,
-      r.error || "Check the serial again."
+      r.error||"Check the serial again."
     );
 
   }
 
 }
 
+function applyMatch(p){
 
-function applyMatch(p) {
+  sn.value=p.serial;
 
-  sn.value = p.serial;
+  $("model").textContent=p.model||"—";
 
-  $("model").textContent = p.model || "—";
+  $("catg").textContent=p.catg||"—";
 
-  $("catg").textContent = p.catg || "—";
+  $("info").hidden=!(p.model||p.catg);
 
-  $("info").hidden = !(p.model || p.catg);
-
-  note(statusLine, "✓ Serial found", "good");
+  note(
+    statusLine,
+    "✓ Serial found",
+    "good"
+  );
 
 }
 
+function unlisted(id){
 
-function unlisted(id) {
-
-  sn.value = id;
+  sn.value=id;
 
   note(
     statusLine,
@@ -1340,20 +1297,17 @@ function unlisted(id) {
 
 }
 
+async function manual(){
 
-async function manual() {
-
-  if (busy || cam.open || receipt) {
-    return;
-  }
+  if(busy||cam.open||receipt)return;
 
   clearMatch();
 
-  const id = key(sn.value);
+  const id=key(sn.value);
 
-  const v = version;
+  const v=version;
 
-  if (!id) {
+  if(!id){
 
     sn.focus();
 
@@ -1364,7 +1318,7 @@ async function manual() {
 
   }
 
-  if (!validID(id)) {
+  if(!validID(id)){
 
     return note(
       statusLine,
@@ -1373,35 +1327,33 @@ async function manual() {
 
   }
 
-  note(statusLine, "Checking product…", "");
+  note(
+    statusLine,
+    "Checking product…",
+    ""
+  );
 
-  const r = await api({
+  const r=await api({
 
-    action: "lookup",
+    action:"lookup",
 
-    ids: [id]
+    ids:[id]
 
   });
 
-  if (
-    v !== version ||
-    id !== key(sn.value)
-  ) {
+  if(v!==version||id!==key(sn.value))
     return;
-  }
 
-  if (!r.ok) {
-    return problem(r);
-  }
+  if(!r.ok)return problem(r);
 
-  if (
-    r.product &&
-    key(r.product.serial) === id
-  ) {
+  if(
+    r.product&&
+    key(r.product.serial)===id
+  ){
 
     applyMatch(r.product);
 
-  } else {
+  }else{
 
     unlisted(id);
 
@@ -1409,36 +1361,29 @@ async function manual() {
 
 }
 
+form.oninput=e=>{
 
-form.oninput = e => {
+  rid=crypto.randomUUID();
 
-  rid = crypto.randomUUID();
-
-  if (e.target === dealer) {
+  if(e.target===dealer)
     autoDealer();
-  }
 
-  if (e.target === sn) {
+  if(e.target===sn){
 
     clearMatch();
 
-    if (sn.value.trim().length >= 5) {
-
-      debounce = setTimeout(manual, 600);
-
-    }
+    if(sn.value.trim().length>=5)
+      debounce=setTimeout(manual,600);
 
   }
 
 };
 
+$("check").onclick=manual;
 
-$("check").onclick = manual;
+sn.onkeydown=e=>{
 
-
-sn.onkeydown = e => {
-
-  if (e.key === "Enter") {
+  if(e.key==="Enter"){
 
     e.preventDefault();
 
@@ -1448,97 +1393,99 @@ sn.onkeydown = e => {
 
 };
 
-
 /* ==========================================
    BILL PHOTO COMPRESSION
 ========================================== */
 
-function clearBill() {
+function clearBill(){
 
-  invoice = "";
+  invoice="";
 
-  $("thumb").hidden = true;
+  $("thumb").hidden=true;
 
   $("thumb").removeAttribute("src");
 
 }
 
+function prepare(src,w,h){
 
-function prepare(src, w, h) {
+  if(!w||!h)throw Error();
 
-  if (!w || !h) {
+  const c=document.createElement("canvas");
+
+  const scale=Math.min(
+    1,
+    1700/Math.max(w,h)
+  );
+
+  c.width=Math.max(
+    1,
+    Math.round(w*scale)
+  );
+
+  c.height=Math.max(
+    1,
+    Math.round(h*scale)
+  );
+
+  const g=c.getContext("2d");
+
+  g.fillStyle="#fff";
+
+  g.fillRect(
+    0,0,c.width,c.height
+  );
+
+  g.drawImage(
+    src,0,0,c.width,c.height
+  );
+
+  let uri=c.toDataURL(
+    "image/jpeg",
+    .85
+  );
+
+  if(uri.length>1000000){
+
+    uri=c.toDataURL(
+      "image/jpeg",
+      .73
+    );
+
+  }
+
+  if(
+    !uri.startsWith("data:image/jpeg;base64,")||
+    uri.length>6990508
+  ){
     throw Error();
   }
 
-  const c = document.createElement("canvas");
+  invoice=uri.split(",")[1];
 
-  const scale = Math.min(
-    1,
-    1700 / Math.max(w, h)
-  );
+  $("thumb").src=uri;
 
-  c.width = Math.max(
-    1,
-    Math.round(w * scale)
-  );
+  $("thumb").hidden=false;
 
-  c.height = Math.max(
-    1,
-    Math.round(h * scale)
-  );
+  rid=crypto.randomUUID();
 
-  const g = c.getContext("2d");
-
-  g.fillStyle = "#fff";
-
-  g.fillRect(0, 0, c.width, c.height);
-
-  g.drawImage(src, 0, 0, c.width, c.height);
-
-  let uri = c.toDataURL("image/jpeg", .85);
-
-  if (uri.length > 1000000) {
-
-    uri = c.toDataURL("image/jpeg", .73);
-
-  }
-
-  if (
-    !uri.startsWith("data:image/jpeg;base64,") ||
-    uri.length > 6990508
-  ) {
-    throw Error();
-  }
-
-  invoice = uri.split(",")[1];
-
-  $("thumb").src = uri;
-
-  $("thumb").hidden = false;
-
-  rid = crypto.randomUUID();
-
-  msg.textContent = "";
+  msg.textContent="";
 
 }
 
+$("choose").onclick=()=>
+  $("pick").click();
 
-$("choose").onclick = () => $("pick").click();
+$("take").onclick=()=>{
 
-
-$("take").onclick = () => {
-
-  if (
-    (
-      "capture" in $("live") &&
-      navigator.maxTouchPoints
-    ) ||
+  if(
+    ("capture" in $("live")&&navigator.maxTouchPoints)||
     !navigator.mediaDevices?.getUserMedia
-  ) {
+  ){
 
     $("live").click();
 
-  } else {
+  }else{
 
     camera(false);
 
@@ -1546,29 +1493,24 @@ $("take").onclick = () => {
 
 };
 
+for(const input of [$("live"),$("pick")]){
 
-for (const input of [$("live"), $("pick")]) {
+  input.onchange=async()=>{
 
-  input.onchange = async () => {
+    const file=input.files[0];
 
-    const file = input.files[0];
+    input.value="";
 
-    input.value = "";
-
-    if (!file) {
-      return;
-    }
+    if(!file)return;
 
     clearBill();
 
-    if (
-      file.size > 25 * 1024 * 1024 ||
-      !/^image\/(jpeg|png|webp|heic|heif)$/i.test(
-        file.type
-      )
-    ) {
+    if(
+      file.size>25*1024*1024||
+      !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)
+    ){
 
-      msg.textContent =
+      msg.textContent=
         "Use a supported photo under 25 MB.";
 
       return;
@@ -1577,15 +1519,15 @@ for (const input of [$("live"), $("pick")]) {
 
     lock(true);
 
-    msg.textContent = "Preparing photo…";
+    msg.textContent="Preparing photo…";
 
-    const url = URL.createObjectURL(file);
+    const url=URL.createObjectURL(file);
 
-    try {
+    try{
 
-      const img = new Image();
+      const img=new Image();
 
-      img.src = url;
+      img.src=url;
 
       await img.decode();
 
@@ -1595,12 +1537,12 @@ for (const input of [$("live"), $("pick")]) {
         img.naturalHeight
       );
 
-    } catch {
+    }catch{
 
-      msg.textContent =
+      msg.textContent=
         "Please select a clear JPG or PNG.";
 
-    } finally {
+    }finally{
 
       URL.revokeObjectURL(url);
 
@@ -1612,36 +1554,32 @@ for (const input of [$("live"), $("pick")]) {
 
 }
 
-
 /* ==========================================
-   CAMERA
+   CAMERA CONTROL
 ========================================== */
 
-function stopCamera() {
+function stopCamera(){
 
   session++;
 
   video.srcObject?.getTracks()
-    .forEach(t => t.stop());
+    .forEach(t=>t.stop());
 
-  video.srcObject = null;
+  video.srcObject=null;
 
-  if (worker) {
+  if(worker){
 
     worker.terminate();
 
-    worker = null;
+    worker=null;
 
   }
 
-  if (cam.open) {
-    cam.close();
-  }
+  if(cam.open)cam.close();
 
 }
 
-
-cam.oncancel = e => {
+cam.oncancel=e=>{
 
   e.preventDefault();
 
@@ -1649,63 +1587,62 @@ cam.oncancel = e => {
 
 };
 
+$("cancel").onclick=stopCamera;
 
-$("cancel").onclick = stopCamera;
-
-addEventListener("pagehide", stopCamera);
+addEventListener(
+  "pagehide",
+  stopCamera
+);
 
 document.addEventListener(
   "visibilitychange",
-  () => {
+  ()=>{
 
-    if (document.hidden && cam.open) {
+    if(document.hidden&&cam.open)
       stopCamera();
-    }
 
   }
 );
 
+$("scan").onclick=()=>camera(true);
 
-$("scan").onclick = () => camera(true);
+async function camera(scan){
 
-
-async function camera(scan) {
-
-  if (scan) {
+  if(scan){
 
     clearMatch();
 
-    sn.value = "";
+    sn.value="";
 
-    rid = crypto.randomUUID();
+    rid=crypto.randomUUID();
 
   }
 
   $("choices").replaceChildren();
 
-  const token = ++session;
+  const token=++session;
 
-  cam.classList.toggle("reading", scan);
+  cam.classList.toggle("reading",scan);
 
-  $("cameraTitle").textContent =
-    scan
-      ? "Scan IMEI / Serial No."
-      : "Bill photo";
+  $("cameraTitle").textContent=scan
+    ?"Scan IMEI / Serial No."
+    :"Bill photo";
 
-  guide.textContent = scan
-    ? "Place one barcode, QR or printed number inside the frame."
-    : "Fit the full bill in the frame.";
+  guide.textContent=scan
+    ?"Place one barcode, QR or printed number inside the frame."
+    :"Fit the full bill in the frame.";
 
-  $("snap").textContent =
-    scan ? "Enter manually" : "Take Photo";
+  $("snap").textContent=scan
+    ?"Enter manually"
+    :"Take Photo";
 
-  $("snap").disabled = !scan;
+  $("snap").disabled=!scan;
 
-  $("snap").onclick = () => {
+  $("snap").onclick=()=>{
 
-    if (!scan) {
+    if(!scan){
 
-      try {
+      try{
 
         prepare(
           video,
@@ -1713,11 +1650,11 @@ async function camera(scan) {
           video.videoHeight
         );
 
-      } catch {
+      }catch{
 
         clearBill();
 
-        msg.textContent =
+        msg.textContent=
           "Please retake the bill photo.";
 
       }
@@ -1726,77 +1663,70 @@ async function camera(scan) {
 
     stopCamera();
 
-    if (scan) {
-      sn.focus();
-    }
+    if(scan)sn.focus();
 
   };
 
   cam.showModal();
 
-  try {
+  try{
 
-    const stream =
-      await navigator.mediaDevices.getUserMedia({
+    const stream=await navigator.mediaDevices
+      .getUserMedia({
 
-        video: {
+        video:{
 
-          facingMode: {
-            ideal: "environment"
+          facingMode:{
+            ideal:"environment"
           },
 
-          width: {
-            ideal: 1920
+          width:{
+            ideal:1920
           },
 
-          height: {
-            ideal: 1080
+          height:{
+            ideal:1080
           }
 
         },
 
-        audio: false
+        audio:false
 
       });
 
-    if (token !== session) {
+    if(token!==session){
 
-      stream.getTracks().forEach(t => t.stop());
+      stream.getTracks()
+        .forEach(t=>t.stop());
 
       return;
 
     }
 
-    video.srcObject = stream;
+    video.srcObject=stream;
 
     await video.play();
 
-    if (token !== session) {
-      return;
-    }
+    if(token!==session)return;
 
-    $("snap").disabled = false;
+    $("snap").disabled=false;
 
-    if (scan) {
+    if(scan)await scanLoop(token);
 
-      await scanLoop(token);
+  }catch{
 
-    }
-
-  } catch {
-
-    if (token !== session) return;
+    if(token!==session)return;
 
     stopCamera();
 
-    if (scan) {
+    if(scan){
 
-      statusLine.textContent =
+      statusLine.textContent=
         "Camera unavailable. Allow access or type the serial.";
 
-    } else {
+    }else{
 
-      msg.textContent =
+      msg.textContent=
         "Allow camera access or use Gallery.";
 
     }
@@ -1805,33 +1735,31 @@ async function camera(scan) {
 
 }
 
-
 /* ==========================================
-   BARCODE AND OCR LIBRARIES
+   FAST BARCODE AND OCR SCANNER
 ========================================== */
 
-const CDN = "https://cdn.jsdelivr.net/npm/";
+const CDN="https://cdn.jsdelivr.net/npm/";
 
-const ZX = CDN + "zxing-wasm@2.2.1/dist/";
+const ZX=CDN+"zxing-wasm@2.2.1/dist/";
 
-const OCR = CDN + "tesseract.js@7.0.0/dist/";
+const OCR=CDN+"tesseract.js@7.0.0/dist/";
 
+function load(url,integrity){
 
-function load(url, integrity) {
+  return new Promise((resolve,reject)=>{
 
-  return new Promise((resolve, reject) => {
+    const s=document.createElement("script");
 
-    const s = document.createElement("script");
+    s.src=url;
 
-    s.src = url;
+    s.crossOrigin="anonymous";
 
-    s.crossOrigin = "anonymous";
+    s.integrity="sha384-"+integrity;
 
-    s.integrity = "sha384-" + integrity;
+    s.onload=resolve;
 
-    s.onload = resolve;
-
-    s.onerror = reject;
+    s.onerror=reject;
 
     document.head.append(s);
 
@@ -1839,13 +1767,12 @@ function load(url, integrity) {
 
 }
 
+async function barcodeReader(){
 
-async function barcodeReader() {
-
-  if (!window.ZXingWASM) {
+  if(!window.ZXingWASM){
 
     await load(
-      ZX + "iife/reader/index.js",
+      ZX+"iife/reader/index.js",
       "qld9Fd5ZHvUJGM41YTInfGcjOxQ3sY11WBtT2PiPlJ5Xjlhg+cS8wRNoMt5IFrq5"
     );
 
@@ -1855,41 +1782,36 @@ async function barcodeReader() {
 
 }
 
+async function textReader(token){
 
-async function textReader(token) {
-
-  if (!window.Tesseract) {
+  if(!window.Tesseract){
 
     await load(
-      OCR + "tesseract.min.js",
+      OCR+"tesseract.min.js",
       "2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"
     );
 
   }
 
-  if (token !== session) {
-    return;
-  }
+  if(token!==session)return;
 
-  const w = await Tesseract.createWorker(
+  const w=await Tesseract.createWorker(
     "eng",
     1,
     {
 
-      workerPath: OCR + "worker.min.js",
+      workerPath:OCR+"worker.min.js",
 
-      corePath: CDN + "tesseract.js-core@7.0.0",
+      corePath:CDN+"tesseract.js-core@7.0.0",
 
-      langPath:
-        CDN +
-        "@tesseract.js-data/eng@1.0.0/4.0.0_best_int",
+      langPath:CDN+"@tesseract.js-data/eng@1.0.0/4.0.0_best_int",
 
-      errorHandler: () => {}
+      errorHandler:()=>{}
 
     }
   );
 
-  if (token !== session) {
+  if(token!==session){
 
     w.terminate();
 
@@ -1897,13 +1819,13 @@ async function textReader(token) {
 
   }
 
-  worker = w;
+  worker=w;
 
   await w.setParameters({
 
-    tessedit_pageseg_mode: "11",
+    tessedit_pageseg_mode:"11",
 
-    user_defined_dpi: "300"
+    user_defined_dpi:"300"
 
   });
 
@@ -1911,38 +1833,33 @@ async function textReader(token) {
 
 }
 
+function candidates(raw){
 
-function candidates(raw) {
+  const result=new Set();
 
-  const result = new Set();
+  function add(v){
 
-  function add(v) {
-
-    if (v.length >= 5 && validID(v)) {
-
+    if(v.length>=5&&validID(v))
       result.add(v);
-
-    }
 
   }
 
-  for (
-    const line of
-    key(raw)
-      .slice(0, 1024)
+  for(
+    const line of key(raw)
+      .slice(0,1024)
       .split(/[\r\n;,?&|]+/)
-  ) {
+  ){
 
-    const clean = line.trim().replace(
+    const clean=line.trim().replace(
       /^(?:S\/?N|SERIAL(?:\s*(?:NO\.?|NUMBER))?|IMEI(?:\s*[12])?)\s*[:=#\s]+\s*/,
       ""
     );
 
-    add(clean.replace(/\s+/g, ""));
+    add(clean.replace(/\s+/g,""));
 
-    for (
+    for(
       const x of clean.split(/[^A-Z0-9._/-]+/)
-    ) {
+    ){
       add(x);
     }
 
@@ -1952,36 +1869,31 @@ function candidates(raw) {
 
 }
 
-
 let scanReady;
 
+function warmScanner(){
 
-function warmScanner() {
+  if(!scanReady){
 
-  if (!scanReady) {
-
-    scanReady = barcodeReader()
-      .then(async z => {
+    scanReady=barcodeReader()
+      .then(async z=>{
 
         await z.prepareZXingModule({
 
-          overrides: {
-
-            locateFile: name =>
-              ZX + "reader/" + name
-
+          overrides:{
+            locateFile:name=>ZX+"reader/"+name
           },
 
-          fireImmediately: true
+          fireImmediately:true
 
         });
 
         return z;
 
       })
-      .catch(() => {
+      .catch(()=>{
 
-        scanReady = null;
+        scanReady=null;
 
         return null;
 
@@ -1993,11 +1905,10 @@ function warmScanner() {
 
 }
 
-
 form.addEventListener(
   "focusin",
   warmScanner,
-  { once: true }
+  {once:true}
 );
 
 $("scan").addEventListener(
@@ -2005,86 +1916,67 @@ $("scan").addEventListener(
   warmScanner
 );
 
+async function scanLoop(token){
 
-/* ==========================================
-   FAST SCANNING
-========================================== */
+  const live=()=>
+    token===session&&cam.open;
 
-async function scanLoop(token) {
+  const canvas=document.createElement("canvas");
 
-  const live = () =>
-    token === session && cam.open;
-
-  const canvas = document.createElement("canvas");
-
-  const g = canvas.getContext(
+  const g=canvas.getContext(
     "2d",
-    { willReadFrequently: true }
+    {willReadFrequently:true}
   );
 
-  const pending = new Set();
+  const pending=new Set();
 
-  const seen = new Set();
+  const seen=new Set();
 
-  const start = Date.now();
+  const start=Date.now();
 
-  let checking = false;
-
-  let frame = 0;
-
+  let checking=false;
+  let frame=0;
   let zx;
-
   let ocr;
+  let reading=false;
+  let prev=[];
+  let nextText=0;
 
-  let reading = false;
+  let started=false;
+  let zFailed=false;
+  let tFailed=false;
 
-  let prev = [];
+  warmScanner().then(lib=>{
 
-  let nextText = 0;
+    zx=lib;
 
-  let started = false;
-
-  let zFailed = false;
-
-  let tFailed = false;
-
-  warmScanner().then(lib => {
-
-    zx = lib;
-
-    zFailed = !lib;
+    zFailed=!lib;
 
   });
 
-  guide.textContent =
+  guide.textContent=
     "Center the small square code or serial barcode.";
 
+  async function check(ids){
 
-  async function check(ids) {
+    if(!live())return;
 
-    if (!live()) return;
+    for(const x of ids){
 
-    for (const x of ids) {
-
-      if (!seen.has(x) && pending.size < 16) {
-
+      if(!seen.has(x)&&pending.size<16)
         pending.add(x);
 
-      }
-
     }
 
-    if (checking || !pending.size) {
-      return;
-    }
+    if(checking||!pending.size)return;
 
-    checking = true;
+    checking=true;
 
-    while (live() && pending.size) {
+    while(live()&&pending.size){
 
-      const batch = [...pending].slice(0, 8);
+      const batch=[...pending].slice(0,8);
 
-      batch.forEach(x => {
+      batch.forEach(x=>{
 
         pending.delete(x);
 
@@ -2092,24 +1984,21 @@ async function scanLoop(token) {
 
       });
 
-      guide.textContent =
-        batch.length === 1
-          ? "Checking " + batch[0] + "…"
-          : "Checking product…";
+      guide.textContent=batch.length===1
+        ?"Checking "+batch[0]+"…"
+        :"Checking product…";
 
-      const r = await api({
+      const r=await api({
 
-        action: "lookup",
+        action:"lookup",
 
-        ids: batch
+        ids:batch
 
       });
 
-      if (!live()) {
-        return;
-      }
+      if(!live())return;
 
-      if (!r.ok) {
+      if(!r.ok){
 
         stopCamera();
 
@@ -2119,10 +2008,10 @@ async function scanLoop(token) {
 
       }
 
-      if (
-        r.product &&
+      if(
+        r.product&&
         batch.includes(key(r.product.serial))
-      ) {
+      ){
 
         stopCamera();
 
@@ -2132,18 +2021,18 @@ async function scanLoop(token) {
 
       }
 
-      guide.textContent =
+      guide.textContent=
         "Not listed. Choose a correct number below or keep scanning.";
 
-      for (const id of batch) {
+      for(const id of batch){
 
-        const b = document.createElement("button");
+        const b=document.createElement("button");
 
-        b.textContent = "Use " + id;
+        b.textContent="Use "+id;
 
-        b.onclick = () => {
+        b.onclick=()=>{
 
-          if (live()) {
+          if(live()){
 
             stopCamera();
 
@@ -2153,13 +2042,10 @@ async function scanLoop(token) {
 
         };
 
-        const box = $("choices");
+        const box=$("choices");
 
-        if (box.childElementCount >= 6) {
-
+        if(box.childElementCount>=6)
           box.firstChild.remove();
-
-        }
 
         box.append(b);
 
@@ -2167,105 +2053,105 @@ async function scanLoop(token) {
 
     }
 
-    checking = false;
+    checking=false;
 
   }
 
+  async function readPrint(){
 
-  async function readPrint() {
+    reading=true;
 
-    reading = true;
+    try{
 
-    try {
+      const result=await ocr.recognize(canvas);
 
-      const result = await ocr.recognize(canvas);
+      if(!live())return;
 
-      if (!live()) return;
-
-      const lines = result.data.text
+      const lines=result.data.text
         .split(/\n/)
-        .filter(s => !/^\s*MODEL\b/i.test(s));
+        .filter(s=>!/^\s*MODEL\b/i.test(s));
 
-      const marked = lines.filter(s =>
+      const marked=lines.filter(s=>
         /\b(S\/?N|IMEI|SERIAL)\b/i.test(s)
       );
 
-      const labelled = candidates(
+      const labelled=candidates(
         marked.join("\n")
-      ).filter(x => /\d/.test(x));
+      ).filter(x=>/\d/.test(x));
 
-      const ids = labelled.length
-        ? labelled
-        : candidates(
-            lines.join("\n")
-          ).filter(x => /\d/.test(x));
+      const ids=labelled.length
+        ?labelled
+        :candidates(
+          lines.join("\n")
+        ).filter(x=>/\d/.test(x));
 
-      check(ids.filter(x => prev.includes(x)));
+      check(
+        ids.filter(x=>prev.includes(x))
+      );
 
-      prev = ids;
+      prev=ids;
 
-    } catch {
+    }catch{
 
-      tFailed = true;
+      tFailed=true;
 
-      ocr = null;
+      ocr=null;
 
-    } finally {
+    }finally{
 
-      reading = false;
+      reading=false;
 
-      nextText = Date.now() + 140;
+      nextText=Date.now()+140;
 
     }
 
   }
 
+  while(live()){
 
-  while (live()) {
+    const elapsed=Date.now()-start;
 
-    const elapsed = Date.now() - start;
-
-    if (elapsed > 60000) {
+    if(elapsed>60000){
 
       stopCamera();
 
-      statusLine.textContent =
+      statusLine.textContent=
         "Scan again or type the number.";
 
       return;
 
     }
 
-    if (
-      !started &&
-      (zFailed || elapsed > 300) &&
-      (!checking || elapsed > 1100)
-    ) {
+    if(
+      !started&&
+      (zFailed||elapsed>300)&&
+      (!checking||elapsed>1100)
+    ){
 
-      started = true;
+      started=true;
 
       textReader(token)
-        .then(w => ocr = w)
-        .catch(() => tFailed = true);
+        .then(w=>ocr=w)
+        .catch(()=>tFailed=true);
 
     }
 
-    if (zFailed && tFailed) {
+    if(zFailed&&tFailed){
 
       stopCamera();
 
-      statusLine.textContent =
+      statusLine.textContent=
         "Please enter the number manually.";
 
       return;
 
     }
 
-    const w = video.videoWidth;
+    const w=video.videoWidth;
 
-    const h = video.videoHeight;
+    const h=video.videoHeight;
 
-    if (!w || !h || (!zx && !ocr)) {
+    if(!w||!h||(!zx&&!ocr)){
 
       await wait(45);
 
@@ -2273,61 +2159,61 @@ async function scanLoop(token) {
 
     }
 
-    const textDue =
-      ocr && !reading && Date.now() >= nextText;
+    const textDue=
+      ocr&&!reading&&Date.now()>=nextText;
 
-    const deep =
-      (++frame % 4 === 0) || !!textDue;
+    const deep=
+      (++frame%4===0)||!!textDue;
 
-    const width = deep
-      ? Math.min(
-          1400,
-          Math.max(950, Math.round(w * .94))
-        )
-      : Math.min(720, Math.round(w * .94));
+    const width=deep
+      ?Math.min(
+        1400,
+        Math.max(950,Math.round(w*.94))
+      )
+      :Math.min(720,Math.round(w*.94));
 
-    const height = Math.round(
-      width * h * .48 / (w * .94)
+    const height=Math.round(
+      width*h*.48/(w*.94)
     );
 
-    if (
-      canvas.width !== width ||
-      canvas.height !== height
-    ) {
+    if(
+      canvas.width!==width||
+      canvas.height!==height
+    ){
 
-      canvas.width = width;
+      canvas.width=width;
 
-      canvas.height = height;
+      canvas.height=height;
 
     }
 
     g.drawImage(
       video,
-      w * .03,
-      h * .26,
-      w * .94,
-      h * .48,
+      w*.03,
+      h*.26,
+      w*.94,
+      h*.48,
       0,
       0,
       width,
       height
     );
 
-    if (zx) {
+    if(zx){
 
-      try {
+      try{
 
-        const opts = {
+        const opts={
 
-          tryHarder: true,
+          tryHarder:true,
 
-          maxNumberOfSymbols: 6
+          maxNumberOfSymbols:6
 
         };
 
-        if (!deep) {
+        if(!deep){
 
-          opts.formats = [
+          opts.formats=[
             "DataMatrix",
             "QRCode",
             "Code128",
@@ -2336,40 +2222,34 @@ async function scanLoop(token) {
 
         }
 
-        const codes = await zx.readBarcodes(
+        const codes=await zx.readBarcodes(
 
           g.getImageData(
-            0,
-            0,
-            width,
-            height
+            0,0,width,height
           ),
 
           opts
 
         );
 
-        if (!live()) return;
+        if(!live())return;
 
         check(
-          codes.flatMap(b => candidates(b.text))
+          codes.flatMap(b=>candidates(b.text))
         );
 
-      } catch {
+      }catch{
 
-        zx = null;
+        zx=null;
 
-        zFailed = true;
+        zFailed=true;
 
       }
 
     }
 
-    if (textDue && live()) {
-
+    if(textDue&&live())
       readPrint();
-
-    }
 
     await wait(90);
 
@@ -2377,126 +2257,313 @@ async function scanLoop(token) {
 
 }
 
-
 /* ==========================================
-   COUPON RESPONSE VALIDATION
+   CONFIRMED REWARD
 ========================================== */
 
-function valid(r) {
+function valid(r){
 
-  return r?.ok === true &&
-    r.version === 5 &&
-    Number.isFinite(r.reward) &&
-    r.reward > 0 &&
-    typeof r.coupon === "string" &&
-    /^(GAN-SAM|SIV)(-[A-F0-9]{4}){3}$/.test(
-      r.coupon
-    );
+  return r?.ok===true&&
+    r.version===5&&
+    Number.isFinite(r.reward)&&
+    r.reward>0&&
+    typeof r.coupon==="string"&&
+    /^(GAN-SAM|SIV)(-[A-F0-9]{4}){3}$/.test(r.coupon);
 
 }
 
+function showCard(show){
 
-function showCard(show) {
+  form.hidden=show;
 
-  form.hidden = show;
+  card.hidden=!show;
 
-  card.hidden = !show;
-
-  document.body.classList.toggle("won", show);
+  document.body.classList.toggle(
+    "won",
+    show
+  );
 
   $("panel").scrollIntoView({
-    block: "center"
+    block:"center"
   });
 
 }
 
+/* ==========================================
+   SAVE COUPON IN CURRENT TAB
+========================================== */
 
-function remember() {
+function remember(){
 
-  try {
+  try{
 
     sessionStorage.setItem(
-
       KEY,
-
       JSON.stringify({
-
         receipt,
-
         cleared
-
       })
-
     );
 
-  } catch {}
+  }catch{}
 
 }
 
-
 /* ==========================================
-   HD COUPON DOWNLOAD
+   COUPON DOWNLOAD AND AUTO HOME
 ========================================== */
 
-let pngURL = "";
+let pngURL="";
 
+function clearDownload(){
 
-function clearDownload() {
-
-  if (pngURL) {
-
+  if(pngURL)
     URL.revokeObjectURL(pngURL);
 
-  }
-
-  pngURL = "";
+  pngURL="";
 
   $("download").removeAttribute("href");
 
 }
 
+function prepareDownload(){
 
-function prepareDownload() {
+  const image=$("ticket");
 
-  const image = $("ticket");
+  const link=$("download");
 
-  const link = $("download");
+  const r=receipt;
 
-  const r = receipt;
+  const homeKey=KEY+":home:"+r.coupon;
 
-  link.download = r.coupon + ".png";
+  const current=()=>
+    cleared&&receipt===r;
 
-  function ready(blob) {
+  let deadline=0;
 
-    if (!cleared || receipt !== r) {
+  let timer;
+
+  let saving=false;
+
+  link.download=r.coupon+".png";
+
+  /* AUTO REFRESH AFTER 10 SECONDS */
+
+  function checkHome(){
+
+    if(!deadline||!current())return;
+
+    clearTimeout(timer);
+
+    const left=deadline-Date.now();
+
+    if(left>0){
+
+      timer=setTimeout(
+        checkHome,
+        left
+      );
+
       return;
-    }
-
-    if (blob) {
-
-      pngURL = URL.createObjectURL(blob);
-
-      link.href = pngURL;
-
-    } else {
-
-      link.href = image.toDataURL("image/png");
 
     }
 
-    $("actions").hidden = false;
+    deadline=0;
+
+    try{
+
+      sessionStorage.removeItem(KEY);
+
+      sessionStorage.removeItem(homeKey);
+
+    }catch{}
+
+    clearDownload();
+
+    form.reset();
+
+    if("scrollRestoration" in history)
+      history.scrollRestoration="manual";
+
+    window.scrollTo(0,0);
+
+    location.reload();
+
+  }
+
+  /* START TIMER ONLY AFTER DOWNLOAD */
+
+  function afterDownload(){
+
+    if(deadline||!current())return;
+
+    deadline=Date.now()+10000;
+
+    try{
+
+      sessionStorage.setItem(
+        homeKey,
+        String(deadline)
+      );
+
+    }catch{}
+
+    checkHome();
+
+  }
+
+  /* RESTORE EXISTING TIMER AFTER REFRESH */
+
+  try{
+
+    deadline=Number(
+      sessionStorage.getItem(homeKey)
+    )||0;
+
+  }catch{}
+
+  addEventListener(
+    "pageshow",
+    checkHome
+  );
+
+  document.addEventListener(
+    "visibilitychange",
+    checkHome
+  );
+
+  checkHome();
+
+  function ready(blob){
+
+    if(!current())return;
+
+    if(blob){
+
+      pngURL=URL.createObjectURL(blob);
+
+      link.href=pngURL;
+
+    }else{
+
+      link.href=image.toDataURL("image/png");
+
+    }
+
+    link.onclick=async e=>{
+
+      if(
+        e.defaultPrevented||
+        !current()||
+        saving||
+        !link.href
+      ){
+
+        e.preventDefault();
+
+        return;
+
+      }
+
+      if(deadline)return;
+
+      /* MOBILE AND STANDARD DOWNLOAD */
+
+      if(
+        !blob||
+        typeof window.showSaveFilePicker!=="function"||
+        window.top!==window
+      ){
+
+        setTimeout(()=>{
+
+          if(!e.defaultPrevented)
+            afterDownload();
+
+        },0);
+
+        return;
+
+      }
+
+      /* CONFIRMED FILE SAVE ON SUPPORTED BROWSERS */
+
+      e.preventDefault();
+
+      saving=true;
+
+      let stream;
+
+      try{
+
+        const file=await window.showSaveFilePicker({
+
+          suggestedName:link.download,
+
+          types:[{
+
+            description:"Coupon PNG",
+
+            accept:{
+              "image/png":[".png"]
+            }
+
+          }]
+
+        });
+
+        stream=await file.createWritable();
+
+        await stream.write(blob);
+
+        await stream.close();
+
+        afterDownload();
+
+      }catch(err){
+
+        if(stream){
+
+          try{
+
+            await stream.abort();
+
+          }catch{}
+
+        }
+
+        if(err.name!=="AbortError"){
+
+          alert(
+            "Could not save the coupon. Please try again."
+          );
+
+        }
+
+      }finally{
+
+        saving=false;
+
+      }
+
+    };
+
+    $("actions").hidden=false;
 
     link.focus({
-      preventScroll: true
+      preventScroll:true
     });
 
   }
 
-  if (image.toBlob) {
+  if(image.toBlob){
 
-    image.toBlob(ready, "image/png");
+    image.toBlob(
+      ready,
+      "image/png"
+    );
 
-  } else {
+  }else{
 
     ready(null);
 
@@ -2504,80 +2571,73 @@ function prepareDownload() {
 
 }
 
-
 /* ==========================================
    CARD SHUFFLE ANIMATION
 ========================================== */
 
-const Shuffle = (() => {
+const Shuffle=(()=>{
 
 const {
-  PI, cos, sin, abs, min, max
-} = Math;
+  PI,cos,sin,abs,min,max
+}=Math;
 
-const TAU = 2 * PI;
+const TAU=2*PI;
 
-const sat = x => min(1, max(0, x));
+const sat=x=>min(1,max(0,x));
 
-const ease = (t, a, b) => {
+const ease=(t,a,b)=>{
 
-  let u = sat((t - a) / (b - a));
+  let u=sat((t-a)/(b-a));
 
-  return u * u * (3 - 2 * u);
+  return u*u*(3-2*u);
 
 };
 
-const canvas = $("scene");
+const canvas=$("scene");
 
-const screen = canvas.getContext("2d");
+const screen=canvas.getContext("2d");
 
-const reduce = matchMedia(
+const reduce=matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-let g = screen;
+let g=screen;
 
 let field;
 let stamp;
 let coat;
 let eraser;
 
+function layer(w,h,paint){
 
-/* DRAWING HELPERS */
+  const prev=g;
 
-function layer(w, h, paint) {
+  const el=document.createElement("canvas");
 
-  const prev = g;
+  el.width=2*w;
 
-  const el = document.createElement("canvas");
+  el.height=2*h;
 
-  el.width = 2 * w;
+  g=el.getContext("2d");
 
-  el.height = 2 * h;
-
-  g = el.getContext("2d");
-
-  g.scale(2, 2);
+  g.scale(2,2);
 
   paint();
 
-  g = prev;
+  g=prev;
 
   return el;
 
 }
 
+function linear(a,b,c,d,colors){
 
-function linear(a, b, c, d, colors) {
+  const grad=g.createLinearGradient(a,b,c,d);
 
-  const grad = g.createLinearGradient(
-    a, b, c, d
-  );
-
-  colors.forEach((col, i) =>
+  colors.forEach((col,i)=>
 
     grad.addColorStop(
-      i / (colors.length - 1),
+      i/(colors.length-1),
       col
     )
 
@@ -2587,17 +2647,16 @@ function linear(a, b, c, d, colors) {
 
 }
 
+function radial(x,y,r,colors){
 
-function radial(x, y, r, colors) {
-
-  const grad = g.createRadialGradient(
-    x, y, 0, x, y, r
+  const grad=g.createRadialGradient(
+    x,y,0,x,y,r
   );
 
-  colors.forEach((col, i) =>
+  colors.forEach((col,i)=>
 
     grad.addColorStop(
-      i / (colors.length - 1),
+      i/(colors.length-1),
       col
     )
 
@@ -2607,33 +2666,31 @@ function radial(x, y, r, colors) {
 
 }
 
-
-function oval(x, y, a, b, c, e, w) {
+function oval(x,y,a,b,c,e,w){
 
   g.beginPath();
 
-  g.ellipse(x, y, a, b, 0, 0, TAU);
+  g.ellipse(x,y,a,b,0,0,TAU);
 
-  if (c) fill(c);
+  if(c)fill(c);
 
-  if (e) stroke(e, w);
+  if(e)stroke(e,w);
 
 }
 
+function scoped(x,y,s,angle,fn,alpha=1){
 
-function scoped(x, y, s, angle, fn, alpha = 1) {
-
-  if (s <= 0 || alpha <= 0) return;
+  if(s<=0||alpha<=0)return;
 
   g.save();
 
-  g.translate(x, y);
+  g.translate(x,y);
 
   g.rotate(angle);
 
-  g.scale(s, s);
+  g.scale(s,s);
 
-  g.globalAlpha *= sat(alpha);
+  g.globalAlpha*=sat(alpha);
 
   fn();
 
@@ -2641,83 +2698,72 @@ function scoped(x, y, s, angle, fn, alpha = 1) {
 
 }
 
+function rect(x,y,w,h,c){
 
-function rect(x, y, w, h, c) {
+  g.fillStyle=c;
 
-  g.fillStyle = c;
-
-  g.fillRect(x, y, w, h);
+  g.fillRect(x,y,w,h);
 
 }
 
+function fill(c){
 
-function fill(c) {
-
-  g.fillStyle = c;
+  g.fillStyle=c;
 
   g.fill();
 
 }
 
+function stroke(c,s=1){
 
-function stroke(c, s = 1) {
+  g.lineWidth=s;
 
-  g.lineWidth = s;
-
-  g.strokeStyle = c;
+  g.strokeStyle=c;
 
   g.stroke();
 
 }
 
-
-function line(x, y, X, Y, c, s) {
+function line(x,y,X,Y,c,s){
 
   g.beginPath();
 
-  g.moveTo(x, y);
+  g.moveTo(x,y);
 
-  g.lineTo(X, Y);
+  g.lineTo(X,Y);
 
-  stroke(c, s);
+  stroke(c,s);
 
 }
 
-
-function dot(x, y, r, c) {
+function dot(x,y,r,c){
 
   g.beginPath();
 
-  g.arc(x, y, r, 0, TAU);
+  g.arc(x,y,r,0,TAU);
 
   fill(c);
 
 }
 
-
-function path(p, r = 0) {
+function path(p,r=0){
 
   g.beginPath();
 
-  const a = p[0];
+  const a=p[0];
 
-  const b = p[p.length - 1];
+  const b=p[p.length-1];
 
   g.moveTo(
-    (a[0] + b[0]) / 2,
-    (a[1] + b[1]) / 2
+    (a[0]+b[0])/2,
+    (a[1]+b[1])/2
   );
 
-  p.forEach(([x, y], i) =>
+  p.forEach(([x,y],i)=>
 
     r
-      ? g.arcTo(
-          x,
-          y,
-          ...p[(i + 1) % p.length],
-          r
-        )
-      : g.lineTo(x, y)
+      ?g.arcTo(x,y,...p[(i+1)%p.length],r)
+      :g.lineTo(x,y)
 
   );
 
@@ -2725,50 +2771,43 @@ function path(p, r = 0) {
 
 }
 
-
-function roundBox(x, y, w, h, r, c, e, b) {
+function roundBox(x,y,w,h,r,c,e,b){
 
   path([
-    [x, y],
-    [x + w, y],
-    [x + w, y + h],
-    [x, y + h]
-  ], r);
+    [x,y],
+    [x+w,y],
+    [x+w,y+h],
+    [x,y+h]
+  ],r);
 
-  if (c) fill(c);
+  if(c)fill(c);
 
-  if (e) stroke(e, b);
+  if(e)stroke(e,b);
 
 }
 
+const glows=new Map();
 
-const glows = new Map();
+function haze(x,y,rx,ry,c,a=1){
 
+  if(a<=0)return;
 
-function haze(x, y, rx, ry, c, a = 1) {
+  if(!glows.has(c)){
 
-  if (a <= 0) return;
-
-  if (!glows.has(c)) {
-
-    glows.set(c, layer(80, 80, () => {
+    glows.set(c,layer(80,80,()=>{
 
       rect(
-        0,
-        0,
-        80,
-        80,
-
-        radial(40, 40, 40, [
-
-          c,
-          c + "a0",
-          c + "44",
-          c + "10",
-          c + "00"
-
-        ])
-
+        0,0,80,80,
+        radial(
+          40,40,40,
+          [
+            c,
+            c+"a0",
+            c+"44",
+            c+"10",
+            c+"00"
+          ]
+        )
       );
 
     }));
@@ -2777,129 +2816,114 @@ function haze(x, y, rx, ry, c, a = 1) {
 
   g.save();
 
-  g.globalAlpha *= sat(a);
+  g.globalAlpha*=sat(a);
 
   g.drawImage(
     glows.get(c),
-    x - rx,
-    y - ry,
-    rx * 2,
-    ry * 2
+    x-rx,
+    y-ry,
+    rx*2,
+    ry*2
   );
 
   g.restore();
 
 }
 
+function flare(x,y,r,c,a=1,angle=0){
 
-function flare(x, y, r, c, a = 1, angle = 0) {
-
-  scoped(x, y, r, angle, () => {
+  scoped(x,y,r,angle,()=>{
 
     g.beginPath();
 
-    g.moveTo(0, -1);
+    g.moveTo(0,-1);
 
-    g.quadraticCurveTo(.06, -.08, .77, 0);
+    g.quadraticCurveTo(.06,-.08,.77,0);
 
-    g.quadraticCurveTo(.06, .08, 0, 1);
+    g.quadraticCurveTo(.06,.08,0,1);
 
-    g.quadraticCurveTo(-.06, .08, -.77, 0);
+    g.quadraticCurveTo(-.06,.08,-.77,0);
 
-    g.quadraticCurveTo(-.06, -.08, 0, -1);
+    g.quadraticCurveTo(-.06,-.08,0,-1);
 
     fill(c);
 
-  }, a);
+  },a);
 
 }
 
+function shine(x,y,r,c,a=1){
 
-function shine(x, y, r, c, a = 1) {
+  haze(x,y,3*r,3*r,c,.34*a);
 
-  haze(x, y, 3 * r, 3 * r, c, .34 * a);
+  haze(x,y,4*r,.15*r,c,.5*a);
 
-  haze(x, y, 4 * r, .15 * r, c, .5 * a);
-
-  flare(x, y, r, "#fff", a);
+  flare(x,y,r,"#fff",a);
 
 }
 
+const R=Math.random;
 
-const R = Math.random;
-
-const stars = Array.from(
-  { length: 105 },
-  () => [
-    420 * R(),
-    500 * R(),
+const stars=Array.from(
+  {length:105},
+  ()=>[
+    420*R(),
+    500*R(),
     R(),
-    R() * TAU
+    R()*TAU
   ]
 );
 
+function init(){
 
-/* PREMIUM BLUE BACKGROUND */
+  if(field)return;
 
-function init() {
-
-  if (field) return;
-
-  field = layer(420, 500, () => {
+  field=layer(420,500,()=>{
 
     rect(
-      0,
-      0,
-      420,
-      500,
-
-      linear(0, 0, 18, 500, [
-
-        "#080d39",
-        "#122e92",
-        "#342494",
-        "#040824"
-
-      ])
-
+      0,0,420,500,
+      linear(
+        0,0,18,500,
+        [
+          "#080d39",
+          "#122e92",
+          "#342494",
+          "#040824"
+        ]
+      )
     );
 
-    haze(210, 245, 303, 207, "#106bff", .87);
+    haze(210,245,303,207,"#106bff",.87);
 
-    haze(207, 32, 183, 127, "#1d69e4", .48);
+    haze(207,32,183,127,"#1d69e4",.48);
 
-    haze(210, 355, 244, 81, "#a984ff", .36);
+    haze(210,355,244,81,"#a984ff",.36);
 
-    for (const j of [-1, 1]) {
+    for(const j of [-1,1]){
 
-      scoped(210, 270, 1, j * .52, () => {
+      scoped(210,270,1,j*.52,()=>{
 
-        for (let i = 0; i < 16; i++) {
+        for(let i=0;i<16;i++){
 
           g.beginPath();
 
           g.ellipse(
-            0,
-            0,
-            302 + i * 3,
-            95 + i * 3,
-            0,
-            0,
-            TAU
+            0,0,
+            302+i*3,
+            95+i*3,
+            0,0,TAU
           );
 
           stroke(
-
-            linear(-240, 0, 240, 0, [
-
-              "#aaebff45",
-              "#abecff00",
-              "#9debff4a"
-
-            ]),
-
+            linear(
+              -240,0,240,0,
+              [
+                "#aaebff45",
+                "#abecff00",
+                "#9debff4a"
+              ]
+            ),
             .55
-
           );
 
         }
@@ -2908,58 +2932,48 @@ function init() {
 
     }
 
-    for (let i = 0; i < 370; i++) {
+    for(let i=0;i<370;i++){
 
       dot(
-        R() * 420,
-        R() * 490,
-        .14 + .55 * R(),
+        R()*420,
+        R()*490,
+        .14+.55*R(),
         "#edffff66"
       );
 
     }
 
     rect(
-      0,
-      0,
-      420,
-      500,
-
-      radial(210, 225, 322, [
-
-        "#02072600",
-        "#04092305",
-        "#02071f7b"
-
-      ])
-
+      0,0,420,500,
+      radial(
+        210,225,322,
+        [
+          "#02072600",
+          "#04092305",
+          "#02071f7b"
+        ]
+      )
     );
 
     rect(
-      0,
-      355,
-      420,
-      145,
-
-      linear(0, 355, 0, 500, [
-
-        "#02082300",
-        "#01052255",
-        "#000623dc"
-
-      ])
-
+      0,355,420,145,
+      linear(
+        0,355,0,500,
+        [
+          "#02082300",
+          "#01052255",
+          "#000623dc"
+        ]
+      )
     );
 
   });
 
+  /* SILVER SCRATCH AREA */
 
-  /* SILVER SCRATCH SURFACE */
+  stamp=layer(344,196,()=>{
 
-  stamp = layer(344, 196, () => {
-
-    const silver = [
-
+    const silver=[
       "#94c9fa",
       "#f7fcff",
       "#a6bee2",
@@ -2967,61 +2981,50 @@ function init() {
       "#fbffff",
       "#b1d4fb",
       "#84afe2"
-
     ];
 
     roundBox(
-      0,
-      0,
-      344,
-      196,
-      22,
-      linear(34, 0, 299, 196, silver),
+      0,0,344,196,22,
+      linear(34,0,299,196,silver),
       "#fff",
       2
     );
 
     g.clip();
 
-    for (let i = 0; i < 5000; i++) {
+    for(let i=0;i<5000;i++){
 
       rect(
-        R() * 344,
-        R() * 196,
+        R()*344,
+        R()*196,
         1,
         .7,
-        i % 3 ? "#ffffff60" : "#04265620"
+        i%3?"#ffffff60":"#04265620"
       );
 
     }
 
-    for (let s of [-1, 1]) {
+    for(let s of [-1,1]){
 
-      for (let i = 0; i < 22; i++) {
+      for(let i=0;i<22;i++){
 
         g.beginPath();
 
-        for (let x = -175; x <= 175; x += 4) {
+        for(let x=-175;x<=175;x+=4){
 
           g.lineTo(
-
-            172 + x,
-
-            98 + s * (
-
-              76 +
-              i * 1.17 +
-              16 * sin(x * .024 + i * .077) +
-              17 * cos(x * .052 - i * .099)
-
+            172+x,
+            98+s*(
+              76+i*1.17+
+              16*sin(x*.024+i*.077)+
+              17*cos(x*.052-i*.099)
             )
-
           );
 
         }
 
         stroke(
-          i % 2 ? "#04265639" : "#ffffffbe",
+          i%2?"#04265639":"#ffffffbe",
           .6
         );
 
@@ -3029,226 +3032,202 @@ function init() {
 
     }
 
-    g.setLineDash([5, 5]);
+    g.setLineDash([5,5]);
 
     roundBox(
-      11,
-      11,
-      322,
-      174,
-      14,
-      null,
-      "#04265695",
-      1
+      11,11,322,174,14,
+      null,"#04265695",1
     );
 
     g.setLineDash([]);
 
-    for (let y of [61, 135]) {
+    for(let y of [61,135]){
 
       line(
-        105,
-        y,
-        239,
-        y,
-        "#20487555",
-        .86
+        105,y,239,y,
+        "#20487555",.86
       );
 
-      flare(172, y, 7.8, "#082856");
+      flare(
+        172,y,7.8,"#082856"
+      );
 
     }
 
-    g.textAlign = "center";
+    g.textAlign="center";
 
-    g.font = "bold italic 33px Arial,sans-serif";
+    g.font="bold italic 33px Arial,sans-serif";
 
-    g.fillStyle = "#fff";
+    g.fillStyle="#fff";
 
-    g.fillText("Scratch here", 172, 110);
+    g.fillText(
+      "Scratch here",
+      172,
+      110
+    );
 
-    g.fillStyle = "#042656";
+    g.fillStyle="#042656";
 
-    g.fillText("Scratch here", 172, 109);
+    g.fillText(
+      "Scratch here",
+      172,
+      109
+    );
 
   });
 
-  coat = layer(344, 196, () => {});
+  coat=layer(344,196,()=>{});
 
-  eraser = coat.getContext("2d");
+  eraser=coat.getContext("2d");
 
 }
 
-
 /* LIGHT RAYS */
 
-function rays(t, a) {
+function rays(t,a){
 
-  scoped(210, 242, 1, t * .13, () => {
+  scoped(210,242,1,t*.13,()=>{
 
-    const f = g.createRadialGradient(
-      0, 0, 0, 0, 0, 220
+    let f=g.createRadialGradient(
+      0,0,0,0,0,220
     );
 
-    f.addColorStop(0, "#d4eeff");
+    f.addColorStop(0,"#d4eeff");
 
-    f.addColorStop(1, "#56beff00");
+    f.addColorStop(1,"#56beff00");
 
-    for (let i = 0; i < 30; i++) {
+    for(let i=0;i<30;i++){
 
-      g.rotate(TAU / 30);
+      g.rotate(TAU/30);
 
       path([
-
-        [0, 0],
-
-        [216, -4 - i % 5 * 2],
-
-        [216, 4 + i % 5 * 2]
-
+        [0,0],
+        [216,-4-i%5*2],
+        [216,4+i%5*2]
       ]);
 
       fill(f);
 
     }
 
-  }, a);
+  },a);
 
 }
 
+function floorGlow(t,y,r,tone,alpha){
 
-/* GLOW EFFECT */
+  scoped(210,y,1,0,()=>{
 
-function floorGlow(t, y, r, tone, alpha) {
+    haze(0,3,r*1.25,24,tone,.46);
 
-  scoped(210, y, 1, 0, () => {
+    haze(0,0,r*.7,15,"#00348d",.97);
 
-    haze(0, 3, r * 1.25, 24, tone, .46);
+    for(let i=0;i<3;i++){
 
-    haze(0, 0, r * .7, 15, "#00348d", .97);
+      const v=(t*.57+i/3)%1;
 
-    for (let i = 0; i < 3; i++) {
-
-      const v = (t * .57 + i / 3) % 1;
-
-      const x = r * (.64 + .48 * v);
+      const x=r*(.64+.48*v);
 
       oval(
-        0,
-        0,
-        x,
-        x * .106,
-        null,
-        tone + "85",
-        .4 + 1 * (1 - v)
+        0,0,x,x*.106,
+        null,tone+"85",
+        .4+1*(1-v)
       );
 
     }
 
-    for (let s = 0; s < 2; s++) {
+    for(let s=0;s<2;s++){
 
-      const a = 2.5 * t + PI * s;
+      const a=2.5*t+PI*s;
 
-      const x = r * .95 * cos(a);
+      const x=r*.95*cos(a);
 
-      const v = .104 * r * sin(a);
+      const v=.104*r*sin(a);
 
       g.beginPath();
 
       g.ellipse(
+        0,0,
+        r*.95,
+        r*.104,
         0,
-        0,
-        r * .95,
-        r * .104,
-        0,
-        a - 1.5,
+        a-1.5,
         a
       );
 
       stroke(
-
-        linear(x, v, -x, -v, [
-
-          "#ecffff",
-          tone + "a0",
-          tone + "00"
-
-        ]),
-
+        linear(
+          x,v,-x,-v,
+          [
+            "#ecffff",
+            tone+"a0",
+            tone+"00"
+          ]
+        ),
         1.3
-
       );
 
-      shine(x, v, 5, tone);
+      shine(x,v,5,tone);
 
     }
 
-  }, alpha);
+  },alpha);
 
 }
 
+function dust(t,a){
 
-const debris = Array.from(
-  { length: 47 },
-  () => Array.from({ length: 5 }, R)
-);
+  scoped(0,0,1,0,()=>{
 
+    for(let i=0;i<47;i++){
 
-function dust(t, a) {
+      const [u,v,z,d,b]=debris[i];
 
-  scoped(0, 0, 1, 0, () => {
+      const p=(t*(.27+.18*z)+d)%1;
 
-    for (let i = 0; i < 47; i++) {
+      const x=210+
+        (i%2?1:-1)*(57+v*133)+
+        18*sin(3.2*p+u*TAU);
 
-      const [u, v, z, d, b] = debris[i];
+      const y=376-p*(125+149*b);
 
-      const p = (t * (.27 + .18 * z) + d) % 1;
+      const col=i%3===1
+        ?"#ffdc79"
+        :"#ebd7ff";
 
-      const x =
-        210 +
-        (i % 2 ? 1 : -1) *
-        (57 + v * 133) +
-        18 * sin(3.2 * p + u * TAU);
-
-      const y = 376 - p * (125 + 149 * b);
-
-      const col =
-        i % 3 === 1 ? "#ffdc79" : "#ebd7ff";
-
-      if (i % 3) {
+      if(i%3){
 
         flare(
-          x,
-          y,
-          1.5 + 3.4 * z,
+          x,y,
+          1.5+3.4*z,
           col,
-          sin(PI * p),
-          t * .43 + v
+          sin(PI*p),
+          t*.43+v
         );
 
-      } else {
+      }else{
 
         shine(
-          x,
-          y,
-          2.6 + 4 * z,
+          x,y,
+          2.6+4*z,
           col,
-          sin(PI * p) * .87
+          sin(PI*p)*.87
         );
 
       }
 
     }
 
-  }, a);
+  },a);
 
 }
 
+const debris=Array.from(
+  {length:47},
+  ()=>Array.from({length:5},R)
+);
 
-/* THREE PREMIUM CARDS */
-
-const brass = [
-
+const brass=[
   "#8d400d",
   "#ffbd39",
   "#fff8c8",
@@ -3256,15 +3235,15 @@ const brass = [
   "#c97614",
   "#ffef99",
   "#955014"
-
 ];
 
-const deck = [];
+const deck=[];
 
+/* THREE GOLDEN CARDS */
 
-function printCard(index) {
+function printCard(index){
 
-  const palettes = [
+  const palettes=[
 
     [
       "#80e7ff",
@@ -3292,63 +3271,57 @@ function printCard(index) {
 
   ];
 
-  return layer(152, 218, () => {
+  return layer(152,218,()=>{
 
-    const p = palettes[index];
+    const p=palettes[index];
 
-    g.translate(76, 109);
+    g.translate(76,109);
 
     roundBox(
-      -72, -101, 144, 206, 15,
-      "#05143d", "#07286a", 1.3
+      -72,-101,144,206,15,
+      "#05143d","#07286a",1.3
     );
 
     roundBox(
-      -72, -104, 144, 206, 15,
-      linear(-78, -94, 73, 96, brass),
-      "#fff8b3", 1.3
+      -72,-104,144,206,15,
+      linear(-78,-94,73,96,brass),
+      "#fff8b3",1.3
     );
 
     roundBox(
-      -68.5, -100.5, 137, 199, 12,
-      linear(-80, -105, 72, 106, p),
-      "#371c1b", 1.3
+      -68.5,-100.5,137,199,12,
+      linear(-80,-105,72,106,p),
+      "#371c1b",1.3
     );
 
     g.save();
 
     g.clip();
 
-    for (let i = -15; i <= 15; i++) {
+    for(let i=-15;i<=15;i++){
 
       line(
-        -98,
-        i * 11 - 97,
-        98,
-        i * 11 + 100,
-        "#bdfdff22",
-        .58
+        -98,i*11-97,
+        98,i*11+100,
+        "#bdfdff22",.58
       );
 
       line(
-        -98,
-        i * 11 + 97,
-        98,
-        i * 11 - 100,
-        "#f9feff1a",
-        .58
+        -98,i*11+97,
+        98,i*11-100,
+        "#f9feff1a",.58
       );
 
     }
 
-    for (let i = 0; i < 48; i++) {
+    for(let i=0;i<48;i++){
 
-      scoped(0, 0, 1, i * TAU / 48, () => {
+      scoped(0,0,1,i*TAU/48,()=>{
 
         path([
-          [0, 0],
-          [145, -2],
-          [145, 2]
+          [0,0],
+          [145,-2],
+          [145,2]
         ]);
 
         fill("#d2efff18");
@@ -3360,103 +3333,113 @@ function printCard(index) {
     g.restore();
 
     roundBox(
-      -63, -95, 126, 188, 9,
-      null, "#fff0a4", 1
+      -63,-95,126,188,9,
+      null,"#fff0a4",1
     );
 
     roundBox(
-      -59.5, -91.5, 119, 181, 7,
-      null, "#fceaa48a", .58
+      -59.5,-91.5,119,181,7,
+      null,"#fceaa48a",.58
     );
 
-    for (let s of [-1, 1]) {
+    for(let s of [-1,1]){
 
-      for (let d of [-1, 1]) {
+      for(let d of [-1,1]){
 
-        flare(s * 49, 80 * d, 7, "#fff1a0");
+        flare(
+          s*49,
+          80*d,
+          7,
+          "#fff1a0"
+        );
 
       }
 
-      for (let i = -1; i <= 1; i++) {
+      for(let i=-1;i<2;i++){
 
         flare(
-          i * 15,
-          s * (76 - abs(i) * 4),
-          i === 0 ? 8 : 3.5,
+          i*15,
+          s*(76-abs(i)*4),
+          i===0?8:3.5,
           "#ffefb1"
         );
 
       }
 
       line(
-        s * 27, -76,
-        s * 37, -76,
-        "#ffefb18f", .8
+        s*27,-76,
+        s*37,-76,
+        "#ffefb18f",.8
       );
 
       line(
-        s * 27, 76,
-        s * 37, 76,
-        "#ffefb18f", .8
+        s*27,76,
+        s*37,76,
+        "#ffefb18f",.8
       );
 
     }
 
-    for (let i = 0; i < 19; i++) {
+    for(let i=0;i<19;i++){
 
       g.beginPath();
 
-      for (let j = 0; j <= 230; j++) {
+      for(let j=0;j<=230;j++){
 
-        const a = TAU * j / 230;
+        const a=TAU*j/230;
 
-        const d =
-          45 +
-          5.9 * sin(a * 13 + i * .165) +
-          i * .27;
+        const d=45+
+          5.9*sin(a*13+i*.165)+
+          i*.27;
 
         g.lineTo(
-          d * cos(a),
-          d * sin(a) * 1.11
+          d*cos(a),
+          d*sin(a)*1.11
         );
 
       }
 
       stroke(
-        i % 2 ? "#dcfaff70" : "#ffdb7855",
+        i%2?"#dcfaff70":"#ffdb7855",
         .61
       );
 
     }
 
     oval(
-      0, 0, 41, 48,
-      radial(-6, -6, 62, [p[1], p[2], p[3]]),
-      linear(-33, -46, 36, 42, brass),
+      0,0,41,48,
+      radial(
+        -6,-6,62,
+        [p[1],p[2],p[3]]
+      ),
+      linear(
+        -33,-46,36,42,
+        brass
+      ),
       2.35
     );
 
     oval(
-      0, 0, 37, 44,
-      null, "#fffcd077", .75
+      0,0,37,44,
+      null,"#fffcd077",.75
     );
 
-    g.font = "bold 76px Arial,sans-serif";
+    g.font="bold 76px Arial,sans-serif";
 
-    g.textAlign = "center";
+    g.textAlign="center";
 
-    g.textBaseline = "middle";
+    g.textBaseline="middle";
 
-    g.fillStyle = "#361214";
+    g.fillStyle="#361214";
 
-    g.fillText("?", 0, 6);
+    g.fillText("?",0,6);
 
-    g.fillStyle = "#a25409";
+    g.fillStyle="#a25409";
 
-    g.fillText("?", 0, 4);
+    g.fillText("?",0,4);
 
-    g.fillStyle = linear(
-      0, -33, 0, 30,
+    g.fillStyle=linear(
+      0,-33,0,30,
       [
         "#fffbd9",
         "#ffd967",
@@ -3466,131 +3449,131 @@ function printCard(index) {
       ]
     );
 
-    g.fillText("?", 0, 2);
+    g.fillText("?",0,2);
 
-    shine(-13, -25, 6, "#fff7af");
+    shine(-13,-25,6,"#fff7af");
 
   });
 
 }
 
+/* SHUFFLE MOVEMENT */
 
-/* CONTINUOUS SHUFFLE WHILE SAVING */
+function shuffle(t,q){
 
-function shuffle(t, q) {
+  if(deck.length===0){
 
-  if (deck.length === 0) {
-
-    for (let i = 0; i < 3; i++) {
-
+    for(let i=0;i<3;i++)
       deck.push(printCard(i));
-
-    }
 
   }
 
-  const collect = ease(q, 0, .15);
+  const collect=ease(q,0,.15);
 
-  const flip = ease(q, .07, .23);
+  const flip=ease(q,.07,.23);
 
-  const fade = 1 - ease(q, 0, .23);
+  const fade=1-ease(q,0,.23);
 
-  const beat = t * .68;
+  const beat=t*.68;
 
-  const part = beat % 1;
+  const part=beat%1;
 
-  const angle =
-    (
-      Math.floor(beat) +
-      ease(part, .17, .86)
-    ) * TAU / 3;
+  const angle=(
+    Math.floor(beat)+
+    ease(part,.17,.86)
+  )*TAU/3;
 
-  rays(t, .37 * fade);
+  rays(t,.37*fade);
 
-  dust(t, .81 * fade);
+  dust(t,.81*fade);
 
-  floorGlow(t, 374, 144, "#a2aaff", fade);
+  floorGlow(
+    t,374,144,
+    "#a2aaff",
+    fade
+  );
 
-  const poses = [];
+  const poses=[];
 
-  for (let i = 0; i < 3; i++) {
+  for(let i=0;i<3;i++){
 
-    const a = angle + i * TAU / 3;
+    const a=angle+i*TAU/3;
 
-    const d = cos(a);
+    const d=cos(a);
 
-    const u = sin(a);
+    const u=sin(a);
 
-    const m = (1 + d) / 2;
+    const m=(1+d)/2;
 
-    const swing = sin(
-      PI * ease(part, .17, .86)
+    const swing=sin(
+      PI*ease(part,.17,.86)
     );
 
-    const x =
-      210 +
-      u * (105 + 3 * swing) *
-      (1 - collect);
+    const x=210+
+      u*(105+3*swing)*(1-collect);
 
-    const y =
-      260 -
-      17 * d +
-      sin(t * 3 + i * 2) * 5 +
-      19 * swing * u -
-      8 * collect;
+    const y=260-
+      17*d+
+      sin(t*3+i*2)*5+
+      19*swing*u-
+      8*collect;
 
-    const tilt =
-      .35 * u * (1 - collect) +
-      .083 * swing +
-      flip * .68;
+    const tilt=.35*u*(1-collect)+
+      .083*swing+
+      flip*.68;
 
-    const size =
-      (.818 + .19 * m) *
-      (1 + collect * .08);
+    const size=(.818+.19*m)*
+      (1+collect*.08);
 
     poses.push({
-      i, x, y, tilt, size, d, m
+      i,x,y,tilt,size,d,m
     });
 
   }
 
-  poses.sort((a, b) => a.d - b.d);
+  poses.sort((a,b)=>a.d-b.d);
 
-  for (const { i, x, y, tilt, size, m } of poses) {
+  for(
+    const {i,x,y,tilt,size,m} of poses
+  ){
 
-    scoped(x, y, size, tilt, () => {
+    scoped(x,y,size,tilt,()=>{
 
       g.scale(
-        max(.03, cos(flip * 1.56)),
+        max(.03,cos(flip*1.56)),
         1
       );
 
-      haze(0, 18, 114, 145, "#00051e", .89);
+      haze(
+        0,18,114,145,
+        "#00051e",.89
+      );
 
       g.drawImage(
         deck[i],
-        -76, -109, 152, 218
+        -76,-109,
+        152,218
       );
 
       g.save();
 
-      roundBox(-71, -103, 142, 205, 15);
+      roundBox(
+        -71,-103,
+        142,205,15
+      );
 
       g.clip();
 
-      const shift =
-        ((t * .55 + i * .35 + .22) % 1)
-        * 450 - 225;
+      const shift=(
+        (t*.55+i*.35+.22)%1
+      )*450-225;
 
       rect(
-        -72, -104, 144, 208,
-
+        -72,-104,
+        144,208,
         linear(
-          shift - 37,
-          -23,
-          shift + 37,
-          23,
-
+          shift-37,-23,
+          shift+37,23,
           [
             "#ffffff00",
             "#ffffff47",
@@ -3602,332 +3585,319 @@ function shuffle(t, q) {
       g.restore();
 
       shine(
-        56,
-        -103,
-        6 + 3 * sin(2.3 * t + i),
+        56,-103,
+        6+3*sin(2.3*t+i),
         "#ffea83"
       );
 
-      shine(-62, 99, 7, "#ace9ff", .84);
+      shine(
+        -62,99,
+        7,
+        "#ace9ff",
+        .84
+      );
 
-    }, fade * (.7 + .3 * m));
+    },fade*(.7+.3*m));
 
   }
 
 }
 
-
 /* ==========================================
    FULL SCREEN CELEBRATION
 ========================================== */
 
-const colors = [
-
+const colors=[
   "#ffcf35",
   "#42deff",
   "#ffffff",
   "#ffa83b",
   "#207aff",
   "#62ffd7"
-
 ];
 
-
-const bits = Array.from(
-  { length: 138 },
-  (_, i) => [
-
-    i % 2,
-
-    .08 + R() * .94,
-
-    .65 + R() * 1.5,
-
-    .55 + R() * .45,
-
-    6 + R() * 15,
-
-    3 + R() * 5,
-
-    colors[i % 6]
-
+const bits=Array.from(
+  {length:138},
+  (_,i)=>[
+    i%2,
+    .08+R()*.94,
+    .65+R()*1.5,
+    .55+R()*.45,
+    6+R()*15,
+    3+R()*5,
+    colors[i%6]
   ]
 );
 
+function fireworks(t){
 
-function fireworks(t) {
+  const screenFX=burst.getContext("2d");
 
-  const screenFX = burst.getContext("2d");
+  const w=burst.width;
 
-  const w = burst.width;
+  const h=burst.height;
 
-  const h = burst.height;
+  if(t<1){
 
-  if (t < 1) {
+    burst.hidden=false;
 
-    burst.hidden = false;
+    g=screenFX;
 
-    g = screenFX;
+    g.clearRect(0,0,w,h);
 
-    g.clearRect(0, 0, w, h);
-
-    for (
-      const [side, vx, vy, y, spin, s, c]
-      of bits
-    ) {
+    for(
+      const [side,vx,vy,y,spin,s,c] of bits
+    ){
 
       scoped(
-
-        w * (side ? 1 - vx * t : vx * t),
-
-        h * (y - vy * t + 1.38 * t * t),
-
+        w*(side?1-vx*t:vx*t),
+        h*(y-vy*t+1.38*t*t),
         s,
+        spin*t,
+        ()=>{
 
-        spin * t,
-
-        () => {
-
-          rect(-.5, -1, cos(spin * t), 2, c);
+          rect(
+            -.5,-1,
+            cos(spin*t),
+            2,c
+          );
 
         },
-
-        (1 - t) * 4
-
+        (1-t)*4
       );
 
     }
 
-    g = screen;
+    g=screen;
 
-  } else {
+  }else{
 
-    burst.hidden = true;
+    burst.hidden=true;
 
   }
 
-  for (
-    const [x, y, d, c] of [
+  for(
+    const [x,y,d,c] of [
 
-      [45, 152, 0, "#ffdb74"],
+      [45,152,0,"#ffdb74"],
 
-      [371, 121, .15, "#70eaff"],
+      [371,121,.15,"#70eaff"],
 
-      [390, 288, .35, "#ffbd44"],
+      [390,288,.35,"#ffbd44"],
 
-      [32, 316, .51, "#a7eaff"]
+      [32,316,.51,"#a7eaff"]
 
     ]
-  ) {
+  ){
 
-    const u = (t - d) / 1.23;
+    const u=(t-d)/1.23;
 
-    if (u < 0 || u >= 1) {
-      continue;
-    }
+    if(u<0||u>=1)continue;
 
-    const r = 116 * (1 - (1 - u) ** 3);
+    const r=116*(1-(1-u)**3);
 
     haze(
-      x, y, 70, 70, c,
-      .5 * (1 - u)
+      x,y,70,70,c,
+      .5*(1-u)
     );
 
-    scoped(x, y, 1, 0, () => {
+    scoped(x,y,1,0,()=>{
 
-      for (let i = 0; i < 60; i++) {
+      for(let i=0;i<60;i++){
 
-        const a = TAU * i / 60;
+        const a=TAU*i/60;
 
-        const dx =
-          r * cos(a) * (.64 + i % 4 * .14);
+        const dx=r*cos(a)*
+          (.64+i%4*.14);
 
-        const dy =
-          r * sin(a) * (.64 + i % 4 * .14);
+        const dy=r*sin(a)*
+          (.64+i%4*.14);
 
         line(
-          dx * .8,
-          dy * .8 + 28 * u * u,
+          dx*.8,
+          dy*.8+28*u*u,
           dx,
-          dy + 36 * u * u,
+          dy+36*u*u,
           c,
           1.4
         );
 
         dot(
           dx,
-          dy + 36 * u * u,
+          dy+36*u*u,
           1,
           "#ffffdf"
         );
 
       }
 
-    }, 1 - u);
+    },1-u);
 
   }
 
 }
 
+function sparks(u){
 
-function sparks(u) {
+  if(u<0||u>1)return;
 
-  if (u < 0 || u > 1) return;
+  const r=(1-(1-u)**3)*228;
 
-  const r = (1 - (1 - u) ** 3) * 228;
+  for(let i=0;i<68;i++){
 
-  for (let i = 0; i < 68; i++) {
+    const [,vx,vy,,spin,,c]=bits[i];
 
-    const [, vx, vy, , spin, , c] = bits[i];
+    const a=TAU*i/68;
 
-    const a = TAU * i / 68;
+    const x=210+(vx+.22)*r*cos(a);
 
-    const x =
-      210 + (vx + .22) * r * cos(a);
+    const y=238+
+      (.25+vy*.51)*r*sin(a)+
+      45*u*u;
 
-    const y =
-      238 +
-      (.25 + vy * .51) *
-      r * sin(a) +
-      45 * u * u;
+    scoped(x,y,1,spin*u,()=>{
 
-    scoped(
-      x,
-      y,
-      1,
-      spin * u,
-      () => rect(-1, -3, 2.6, 7, c),
-      1 - u
-    );
+      rect(-1,-3,2.6,7,c);
+
+    },1-u);
 
   }
 
-  const m = .52 * sin(PI * sat(u / .45));
+  const m=.52*sin(PI*sat(u/.45));
 
-  haze(210, 229, 217, 109, "#fff9cd", m);
+  haze(
+    210,229,217,109,
+    "#fff9cd",m
+  );
 
-  shine(210, 229, 36, "#ffeb8c", m);
+  shine(
+    210,229,
+    36,
+    "#ffeb8c",
+    m
+  );
 
 }
-
 
 /* ==========================================
    SCRATCH CARD ENGINE
 ========================================== */
 
-let phase = "idle";
+let phase="idle";
 
-let raf = 0;
+let raf=0;
 
-let begun = 0;
+let begun=0;
 
-let saved = 0;
+let saved=0;
 
-let won = 0;
+let won=0;
 
-let active = null;
+let active=null;
 
-let last = null;
+let last=null;
 
-let moveAt = 0;
+let moveAt=0;
 
-const cells = [];
+const cells=[];
 
-for (let y = 6; y < 196; y += 8) {
+for(let y=6;y<196;y+=8){
 
-  for (let x = 6; x < 344; x += 8) {
+  for(let x=6;x<344;x+=8){
 
-    cells.push({ x, y });
+    cells.push({x,y});
 
   }
 
 }
 
-let removed = 0;
+let removed=0;
 
+function paintTile(q){
 
-function paintTile(q) {
-
-  scoped(210, 265, 1, 0, () => {
+  scoped(210,265,1,0,()=>{
 
     haze(
-      0, 53, 209, 109,
-      "#001131", .72
+      0,53,209,109,
+      "#001131",.72
     );
 
     roundBox(
-      -172, -98, 344, 196, 22,
-      "#092676", "#aff3ff", 1
+      -172,-98,
+      344,196,22,
+      "#092676",
+      "#aff3ff",1
     );
 
     haze(
-      0, 0, 123, 92,
-      "#f7be38", .84
+      0,0,123,92,
+      "#f7be38",.84
     );
 
-    shine(0, 0, 46, "#ffdd68");
+    shine(
+      0,0,46,
+      "#ffdd68"
+    );
 
     g.drawImage(
       coat,
-      -172,
-      -98,
-      344,
-      196
+      -172,-98,
+      344,196
     );
 
-    if (q < .76 && !removed) {
+    if(q<.76&&!removed){
 
-      const x = 660 * q - 247;
+      const x=660*q-247;
 
       g.save();
 
-      roundBox(-172, -98, 344, 196, 22);
+      roundBox(
+        -172,-98,
+        344,196,22
+      );
 
       g.clip();
 
       rect(
-        -175, -100, 350, 200,
-
+        -175,-100,
+        350,200,
         linear(
-          x - 40,
-          -20,
-          x + 40,
-          20,
-
+          x-40,-20,
+          x+40,20,
           [
             "#ffffff00",
             "#ffffffb0",
             "#ffffff00"
           ]
-
         )
-
       );
 
       g.restore();
 
     }
 
-    shine(-123, -97, 12, "#bffaff");
+    shine(-123,-97,12,"#bffaff");
 
-    shine(116, 94, 10, "#bffaff");
+    shine(116,94,10,"#bffaff");
 
-    if (last) {
+    if(last){
 
       scoped(
-        last.x - 172,
-        last.y - 98,
+        last.x-172,
+        last.y-98,
         1,
         -.27,
-        () => {
-
-          dot(1, 3, 22, "#00031f77");
+        ()=>{
 
           dot(
-            0, 0, 22,
-            linear(
-              -16, -16, 16, 16,
+            1,3,22,
+            "#00031f77"
+          );
 
+          dot(
+            0,0,22,
+            linear(
+              -16,-16,16,16,
               [
                 "#ffc532",
                 "#fff289",
@@ -3937,17 +3907,17 @@ function paintTile(q) {
             )
           );
 
-          dot(0, 0, 18, "#ffc849");
+          dot(0,0,18,"#ffc849");
 
-          stroke("#995305", 1);
+          stroke("#995305",1);
 
-          g.fillStyle = "#904707";
+          g.fillStyle="#904707";
 
-          g.font = "bold 26px Arial";
+          g.font="bold 26px Arial";
 
-          g.textAlign = "center";
+          g.textAlign="center";
 
-          g.fillText("₹", 0, 9);
+          g.fillText("₹",0,9);
 
         }
       );
@@ -3958,59 +3928,54 @@ function paintTile(q) {
 
 }
 
+function frame(now){
 
-/* ANIMATION FRAME */
+  raf=0;
 
-function frame(now) {
-
-  raf = 0;
-
-  if (phase === "idle") {
-    return;
-  }
+  if(phase==="idle")return;
 
   init();
 
-  const still = reduce.matches;
+  const still=reduce.matches;
 
-  const t = still
-    ? 0
-    : max(0, now - begun) / 1000;
+  const t=still
+    ?0
+    :max(0,now-begun)/1000;
 
-  const q = phase === "waiting"
-    ? -1
-    : still
-      ? 3
-      : max(0, now - saved) / 1000;
+  const q=phase==="waiting"
+    ?-1
+    :still
+      ?3
+      :max(0,now-saved)/1000;
 
-  g = screen;
+  g=screen;
 
-  g.setTransform(
-    2, 0, 0, 2, 0, 0
+  g.setTransform(2,0,0,2,0,0);
+
+  g.drawImage(
+    field,
+    0,0,420,500
   );
 
-  g.drawImage(field, 0, 0, 420, 500);
+  for(let [x,y,r,a] of stars){
 
-  for (let [x, y, r, a] of stars) {
+    const pulse=.55+
+      .42*cos(t*(1+r*2)+a);
 
-    const pulse =
-      .55 + .42 * cos(t * (1 + r * 2) + a);
-
-    if (r > .91 && y > 108 && y < 380) {
+    if(r>.91&&y>108&&y<380){
 
       shine(
-        x, y,
-        3 + 4 * pulse,
+        x,y,
+        3+4*pulse,
         "#a1efff",
         pulse
       );
 
-    } else {
+    }else{
 
       dot(
-        x,
-        y,
-        .25 + r * .87,
+        x,y,
+        .25+r*.87,
         "#f1ffff85"
       );
 
@@ -4018,157 +3983,139 @@ function frame(now) {
 
   }
 
-  if (phase === "won") {
+  if(phase==="won"){
 
-    const v = still
-      ? 3
-      : max(0, now - won) / 1000;
+    const v=still
+      ?3
+      :max(0,now-won)/1000;
 
     rays(
       t,
-      .14 + .65 * (1 - ease(v, .12, 1.22))
+      .14+.65*(1-ease(v,.12,1.22))
     );
 
     fireworks(v);
 
     sparks(v);
 
-    if (v < 1.78) wake();
+    if(v<1.78)wake();
 
     return;
 
   }
 
-  if (
-    phase === "waiting" ||
-    (q < .23 && deck.length && !removed)
-  ) {
-
-    shuffle(t, q);
-
+  if(
+    phase==="waiting"||
+    (q<.23&&deck.length&&!removed)
+  ){
+    shuffle(t,q);
   }
 
-  if (phase === "ready") {
+  if(phase==="ready"){
 
-    if (!removed) sparks(q);
+    if(!removed)sparks(q);
 
     paintTile(q);
 
   }
 
-  if (
-    !still &&
-    (q < 1.01 || now - moveAt < 150)
-  ) {
-
+  if(
+    !still&&
+    (q<1.01||now-moveAt<150)
+  ){
     wake();
-
   }
 
 }
 
+function wake(){
 
-function wake() {
-
-  if (!raf) {
-
-    raf = requestAnimationFrame(frame);
-
-  }
+  if(!raf)
+    raf=requestAnimationFrame(frame);
 
 }
 
-
-/* RESET INTERNAL STATE */
-
-function stop() {
+function stop(){
 
   cancelAnimationFrame(raf);
 
-  raf = 0;
+  raf=0;
 
-  phase = "idle";
+  phase="idle";
 
-  last = active = null;
+  last=active=null;
 
-  loading.hidden = true;
+  loading.hidden=true;
 
-  foil.setAttribute("aria-busy", "false");
+  foil.setAttribute("aria-busy","false");
 
-  foil.hidden = true;
+  foil.hidden=foil.disabled=
+    burst.hidden=true;
 
-  foil.disabled = true;
+  $("actions").hidden=
+    prize.hidden=
+    $("saved").hidden=true;
 
-  burst.hidden = true;
+  $("amountWon").textContent=
+    $("coupon").textContent=
+    $("hint").textContent="";
 
-  $("actions").hidden = true;
+  $("title").textContent="Scratch & Win";
 
-  prize.hidden = true;
-
-  $("saved").hidden = true;
-
-  $("amountWon").textContent = "";
-
-  $("coupon").textContent = "";
-
-  $("hint").textContent = "";
-
-  $("title").textContent = "Scratch & Win";
-
-  $("title").hidden = false;
-
-  $("brand").hidden = false;
+  $("title").hidden=
+    $("brand").hidden=false;
 
   clearDownload();
 
 }
 
+/* START ANIMATION IMMEDIATELY */
 
-/* START LOADING WHEN USER SUBMITS */
-
-function start() {
+function start(){
 
   stop();
 
-  cleared = false;
+  cleared=false;
 
-  receipt = null;
+  receipt=null;
 
   showCard(true);
 
   $("title").focus({
-    preventScroll: true
+    preventScroll:true
   });
 
-  foil.setAttribute("aria-busy", "true");
+  foil.setAttribute(
+    "aria-busy",
+    "true"
+  );
 
-  loading.hidden = false;
+  loading.hidden=false;
 
-  phase = "waiting";
+  phase="waiting";
 
-  begun = performance.now();
+  begun=performance.now();
 
   wake();
 
 }
 
-
-/* ENABLE SCRATCH AFTER DATABASE CONFIRMATION */
+/* UNLOCK ONLY AFTER GOOGLE SHEET CONFIRMATION */
 
 function confirm(
   r,
-  restoring = false,
-  wasRevealed = false
-) {
+  restoring=false,
+  wasRevealed=false
+){
 
-  if (
-    !valid(r) ||
-    (!restoring && phase !== "waiting")
-  ) {
+  if(
+    !valid(r)||
+    (!restoring&&phase!=="waiting")
+  ){
     return;
   }
 
-  if (restoring) {
+  if(restoring){
 
     stop();
 
@@ -4178,17 +4125,20 @@ function confirm(
 
   init();
 
-  receipt = r;
+  receipt=r;
 
-  cleared = false;
+  cleared=false;
 
-  loading.hidden = true;
+  loading.hidden=true;
 
-  foil.setAttribute("aria-busy", "false");
+  foil.setAttribute(
+    "aria-busy",
+    "false"
+  );
 
-  if (restoring && wasRevealed) {
+  if(restoring&&wasRevealed){
 
-    phase = "ready";
+    phase="ready";
 
     reveal(true);
 
@@ -4198,168 +4148,159 @@ function confirm(
 
   remember();
 
-  removed = 0;
+  removed=0;
 
-  cells.forEach(p => p.hit = false);
+  cells.forEach(p=>p.hit=false);
 
-  eraser.globalCompositeOperation = "source-over";
+  eraser.globalCompositeOperation=
+    "source-over";
 
-  eraser.clearRect(0, 0, 344, 196);
+  eraser.clearRect(
+    0,0,344,196
+  );
 
-  eraser.drawImage(stamp, 0, 0, 344, 196);
+  eraser.drawImage(
+    stamp,
+    0,0,344,196
+  );
 
-  eraser.globalCompositeOperation =
+  eraser.globalCompositeOperation=
     "destination-out";
 
-  eraser.lineWidth = 44;
+  eraser.lineWidth=44;
 
-  eraser.lineCap = "round";
+  eraser.lineCap="round";
 
-  phase = "ready";
+  phase="ready";
 
-  saved =
-    performance.now() -
-    (restoring ? 1600 : 0);
+  saved=performance.now()-
+    (restoring?1600:0);
 
-  $("saved").hidden = false;
+  $("saved").hidden=false;
 
-  foil.hidden = false;
+  foil.hidden=foil.disabled=false;
 
-  foil.disabled = false;
-
-  $("hint").textContent =
+  $("hint").textContent=
     "Swipe across the silver card";
 
   cancelAnimationFrame(raf);
 
   frame(performance.now());
 
-  if (!restoring) {
+  if(!restoring){
 
     foil.focus({
-      preventScroll: true
+      preventScroll:true
     });
 
   }
 
 }
 
-
 /* ==========================================
-   PREMIUM GANPATI SAMSUNG HD COUPON
+   PREMIUM CASHBACK COUPON IMAGE
+   1260 X 1260 PNG
 ========================================== */
 
-function drawCoupon(amount, code) {
+function drawCoupon(amount,code){
 
-  const ctx = $("ticket").getContext("2d");
+  const ctx=$("ticket").getContext("2d");
 
-  g = ctx;
+  g=ctx;
 
   g.save();
 
-  try {
+  try{
 
-    g.setTransform(3, 0, 0, 3, 0, 0);
+    g.setTransform(3,0,0,3,0,0);
 
-    g.drawImage(field, 0, 0, 420, 500);
+    g.drawImage(
+      field,
+      0,0,420,500
+    );
 
-    rays(1, .38);
+    rays(1,.38);
 
+    for(
+      const [x,y,r] of [
 
-    /* PREMIUM STARS */
+        [28,56,5],
 
-    for (
-      const [x, y, r] of [
+        [352,85,9],
 
-        [28, 56, 5],
+        [53,99,6],
 
-        [352, 85, 9],
+        [392,32,4],
 
-        [53, 99, 6],
+        [51,395,6],
 
-        [392, 32, 4],
-
-        [51, 395, 6],
-
-        [355, 400, 4]
+        [355,400,4]
 
       ]
-    ) {
+    ){
 
-      shine(x, y, r, "#aedaff");
-
-    }
-
-    g.textAlign = "center";
-
-    g.textBaseline = "middle";
-
-
-    function text(v, y, font, color, width = 360) {
-
-      g.font = font;
-
-      g.fillStyle = color;
-
-      g.fillText(v, 210, y, width);
+      shine(
+        x,y,r,
+        "#aedaff"
+      );
 
     }
 
+    g.textAlign="center";
 
-    /* GOLD BORDER */
+    g.textBaseline="middle";
 
-    const gold = linear(
+    function text(
+      v,y,font,color,width=360
+    ){
 
-      20, 134, 400, 340,
+      g.font=font;
+
+      g.fillStyle=color;
+
+      g.fillText(
+        v,
+        210,
+        y,
+        width
+      );
+
+    }
+
+    const gold=linear(
+
+      20,134,400,340,
 
       [
-
         "#a9550c",
-
         "#ffe282",
-
         "#fffbd9",
-
         "#e8a02a",
-
         "#fffcd8",
-
         "#f9b63b"
-
       ]
 
     );
 
-
-    /* SAMSUNG HEADER */
-
-    for (const s of [-1, 1]) {
+    for(const s of [-1,1]){
 
       line(
 
-        210 + s * 64,
-
+        210+s*64,
         34,
 
-        210 + s * 119,
-
+        210+s*119,
         34,
 
         linear(
-
-          210 + s * 64,
-
+          210+s*64,
           34,
-
-          210 + s * 119,
-
+          210+s*119,
           34,
-
           [
             "#9ceaff",
             "#509bff00"
           ]
-
         ),
 
         .95
@@ -4383,56 +4324,49 @@ function drawCoupon(amount, code) {
     );
 
     haze(
-      210, 223, 250, 190,
-      "#3989ff", .55
+      210,223,
+      250,190,
+      "#3989ff",
+      .55
     );
 
+    /* GOLD BORDER */
 
-    /* TICKET SHAPE */
+    function ticket(d,paint){
 
-    function ticket(d, paint) {
+      const l=23+d;
 
-      const l = 23 + d;
+      const r=397-d;
 
-      const r = 397 - d;
+      const t=116+d;
 
-      const t = 116 + d;
+      const b=391-d;
 
-      const b = 391 - d;
+      const a=19-d;
 
-      const a = 19 - d;
-
-      const k = 12 + d;
+      const k=12+d;
 
       g.beginPath();
 
-      g.moveTo(l + a, t);
+      g.moveTo(l+a,t);
 
-      g.arcTo(r, t, r, b, a);
-
-      g.arc(
-        r,
-        293,
-        k,
-        -PI / 2,
-        PI / 2,
-        true
-      );
-
-      g.arcTo(r, b, l, b, a);
-
-      g.arcTo(l, b, l, t, a);
+      g.arcTo(r,t,r,b,a);
 
       g.arc(
-        l,
-        293,
-        k,
-        PI / 2,
-        -PI / 2,
-        true
+        r,293,k,
+        -PI/2,PI/2,true
       );
 
-      g.arcTo(l, t, r, t, a);
+      g.arcTo(r,b,l,b,a);
+
+      g.arcTo(l,b,l,t,a);
+
+      g.arc(
+        l,293,k,
+        PI/2,-PI/2,true
+      );
+
+      g.arcTo(l,t,r,t,a);
 
       g.closePath();
 
@@ -4440,86 +4374,65 @@ function drawCoupon(amount, code) {
 
     }
 
-    ticket(0, gold);
+    ticket(0,gold);
 
     ticket(
-
       4,
-
       radial(
-
-        210,
-
-        193,
-
-        227,
-
+        210,193,227,
         [
-
           "#1a5fd2",
-
           "#063789",
-
           "#031d56",
-
           "#010b30"
-
         ]
-
       )
-
     );
 
-    stroke("#fff5bb", .9);
+    stroke("#fff5bb",.9);
 
     g.save();
 
     g.clip();
 
-    rays(2, .17);
+    rays(2,.17);
 
     haze(
-      210, 218, 160, 85,
-      "#489bff", .32
+      210,218,
+      160,85,
+      "#489bff",.32
     );
 
     g.restore();
 
+    for(const x of [130,290]){
 
-    /* CASHBACK HEADING */
-
-    for (const x of [130, 290]) {
-
-      flare(x, 151, 8, "#ffdf76");
+      flare(
+        x,151,
+        8,
+        "#ffdf76"
+      );
 
     }
 
     text(
-
       "C A S H B A C K",
-
       152,
-
       "bold 15px Arial,sans-serif",
-
       "#fff0b6"
-
     );
 
+    /* LARGE GOLD CASHBACK AMOUNT */
 
-    /* ======================================
-       GOLDEN 3D CASHBACK AMOUNT
-    ====================================== */
+    const digits=amount.slice(1);
 
-    const digits = amount.slice(1);
+    const big=digits.length>3;
 
-    const big = digits.length > 3;
+    const h=big?72:84;
 
-    const h = big ? 72 : 84;
+    const top=big?185:183;
 
-    const top = big ? 185 : 183;
-
-    const shades = [
+    const shades=[
 
       "#fffde1",
 
@@ -4535,126 +4448,132 @@ function drawCoupon(amount, code) {
 
     g.save();
 
-    g.font = "900 110px Arial,sans-serif";
+    g.font="900 110px Arial,sans-serif";
 
-    g.textBaseline = "alphabetic";
+    g.textBaseline="alphabetic";
 
-    g.textAlign = "left";
+    g.textAlign="left";
 
-    const m = g.measureText("8");
+    const m=g.measureText("8");
 
-    const asc =
-      m.actualBoundingBoxAscent || 77;
+    const asc=m.actualBoundingBoxAscent||77;
 
-    const sy = h / (
-      asc +
-      (m.actualBoundingBoxDescent || 0)
+    const sy=h/(
+      asc+
+      (m.actualBoundingBoxDescent||0)
     );
 
-    const dw = g.measureText(digits).width;
+    const dw=g.measureText(digits).width;
 
-    const sw = h * .65;
+    const sw=h*.65;
 
-    const nw = min(311 - sw, dw * sy);
+    const nw=min(311-sw,dw*sy);
 
-    const w = sw + nw + 6;
+    const w=sw+nw+6;
 
+    function money(offset,color){
 
-    function money(offset, color) {
+      const x=210-w/2;
 
-      const x = 210 - w / 2;
-
-
-      /* CUSTOM GOLDEN RUPEE SYMBOL */
+      /* GOLDEN RUPEE SYMBOL */
 
       g.save();
 
       g.translate(
         x,
-        top + offset + h * .07
+        top+offset+h*.07
       );
 
       g.scale(
-        sw / 60,
-        h * .86 / 80
+        sw/60,
+        h*.86/80
       );
 
       g.beginPath();
 
-      g.moveTo(7, 0);
+      g.moveTo(7,0);
 
-      g.lineTo(60, 0);
+      g.lineTo(60,0);
 
-      g.lineTo(53, 11);
+      g.lineTo(53,11);
 
-      g.lineTo(39, 11);
+      g.lineTo(39,11);
 
-      g.quadraticCurveTo(43, 15, 44, 20);
-
-      g.lineTo(60, 20);
-
-      g.lineTo(53, 31);
-
-      g.lineTo(44, 31);
-
-      g.quadraticCurveTo(42, 48, 21, 52);
-
-      g.lineTo(49, 80);
-
-      g.lineTo(29, 80);
-
-      g.lineTo(1, 50);
-
-      g.lineTo(1, 41);
-
-      g.bezierCurveTo(
-        20, 41,
-        26, 39,
-        29, 31
+      g.quadraticCurveTo(
+        43,15,44,20
       );
 
-      g.lineTo(0, 31);
+      g.lineTo(60,20);
 
-      g.lineTo(7, 20);
+      g.lineTo(53,31);
 
-      g.lineTo(29, 20);
+      g.lineTo(44,31);
 
-      g.quadraticCurveTo(26, 11, 10, 11);
+      g.quadraticCurveTo(
+        42,48,21,52
+      );
 
-      g.lineTo(0, 11);
+      g.lineTo(49,80);
+
+      g.lineTo(29,80);
+
+      g.lineTo(1,50);
+
+      g.lineTo(1,41);
+
+      g.bezierCurveTo(
+        20,41,26,39,29,31
+      );
+
+      g.lineTo(0,31);
+
+      g.lineTo(7,20);
+
+      g.lineTo(29,20);
+
+      g.quadraticCurveTo(
+        26,11,10,11
+      );
+
+      g.lineTo(0,11);
 
       g.closePath();
 
-      if (!color) {
+      if(!color){
 
-        stroke("#fff3ae", 1.4);
+        stroke(
+          "#fff3ae",
+          1.4
+        );
 
       }
 
       fill(
-        color ||
-        linear(0, 0, 0, 80, shades)
+        color||
+        linear(0,0,0,80,shades)
       );
 
       g.restore();
 
-
-      /* GOLDEN AMOUNT NUMBERS */
+      /* CASHBACK DIGITS */
 
       g.save();
 
       g.translate(
-        x + sw + 6,
-        top + offset
+        x+sw+6,
+        top+offset
       );
 
-      g.scale(nw / dw, sy);
+      g.scale(
+        nw/dw,
+        sy
+      );
 
-      if (!color) {
+      if(!color){
 
-        g.lineWidth = 1.8;
+        g.lineWidth=1.8;
 
-        g.strokeStyle = "#fff5b6";
+        g.strokeStyle="#fff5b6";
 
         g.strokeText(
           digits,
@@ -4664,12 +4583,10 @@ function drawCoupon(amount, code) {
 
       }
 
-      g.fillStyle = color ||
+      g.fillStyle=color||
         linear(
-          0,
-          0,
-          0,
-          h / sy,
+          0,0,
+          0,h/sy,
           shades
         );
 
@@ -4683,252 +4600,217 @@ function drawCoupon(amount, code) {
 
     }
 
-
-    /* AMOUNT SHADOW AND DEPTH */
-
     g.save();
 
-    g.shadowColor = "#010515";
+    g.shadowColor="#010515";
 
-    g.shadowBlur = 30;
+    g.shadowBlur=30;
 
-    g.shadowOffsetY = 10;
+    g.shadowOffsetY=10;
 
-    money(5, "#78420c");
-
-    g.restore();
-
-    money(3, "#d77a12");
-
-    money(0, null);
+    money(5,"#78420c");
 
     g.restore();
 
+    money(3,"#d77a12");
 
-    /* GOLD SHINE */
+    money(0,null);
+
+    g.restore();
 
     shine(
-      210 + w * .36,
-      top + 7,
+      210+w*.36,
+      top+7,
       9,
       "#fff4ae"
     );
 
-    shine(72, 118, 7, "#ffdc64");
+    shine(
+      72,118,7,
+      "#ffdc64"
+    );
 
-    shine(367, 389, 6, "#ffdc64");
-
+    shine(
+      367,389,6,
+      "#ffdc64"
+    );
 
     /* COUPON SEPARATOR */
 
-    g.setLineDash([4, 4]);
+    g.setLineDash([4,4]);
 
     line(
-      51,
-      293,
-      369,
-      293,
+      51,293,
+      369,293,
       "#95c7ff96",
       1
     );
 
     g.setLineDash([]);
 
-
     /* UNIQUE COUPON CODE */
 
     text(
-
       "C O U P O N   C O D E",
-
       320,
-
       "bold 13px Arial,sans-serif",
-
       "#a6e5ff"
-
     );
 
     text(
-
       code,
-
       357,
-
       "bold 23px monospace",
-
       "#fff",
-
       323
-
     );
 
-  } finally {
+  }finally{
 
     g.restore();
 
-    g = screen;
+    g=screen;
 
   }
 
 }
 
-
 /* ==========================================
-   REVEAL COUPON
+   REVEAL CASHBACK
 ========================================== */
 
-function reveal(restored = false) {
+function reveal(restored=false){
 
-  if (
-    phase !== "ready" ||
-    cleared ||
+  if(
+    phase!=="ready"||
+    cleared||
     !valid(receipt)
-  ) {
+  ){
     return;
   }
 
-  phase = "won";
+  phase="won";
 
-  cleared = true;
+  cleared=true;
 
-  last = active = null;
+  last=active=null;
 
   remember();
 
-  foil.hidden = true;
+  foil.hidden=
+    foil.disabled=
+    $("saved").hidden=true;
 
-  foil.disabled = true;
+  $("title").hidden=
+    $("brand").hidden=true;
 
-  $("saved").hidden = true;
-
-  $("title").hidden = true;
-
-  $("brand").hidden = true;
-
-
-  /* USE ACTUAL GOOGLE SHEET REWARD */
-
-  const amount =
-    "₹" +
+  const amount="₹"+
     receipt.reward.toLocaleString("en-IN");
 
-  $("amountWon").textContent = amount;
+  $("amountWon").textContent=amount;
 
-  $("coupon").textContent = receipt.coupon;
+  $("coupon").textContent=receipt.coupon;
 
-  $("hint").textContent = "";
-
-
-  /* CREATE HD COUPON */
+  $("hint").textContent="";
 
   drawCoupon(
     amount,
     receipt.coupon
   );
 
-
-  /* PREPARE DOWNLOAD */
+  /* PREPARE PNG DOWNLOAD */
 
   prepareDownload();
-
-
-  /* REVEAL ANIMATION */
 
   prize.classList.toggle(
     "restored",
     restored
   );
 
-  prize.hidden = false;
+  prize.hidden=false;
 
-  burst.width = innerWidth;
+  burst.width=innerWidth;
 
-  burst.height = innerHeight;
+  burst.height=innerHeight;
 
-  won =
-    performance.now() -
-    (restored ? 3000 : 0);
+  won=performance.now()-
+    (restored?3000:0);
 
   wake();
 
 }
 
-
 /* ==========================================
-   FINGER AND MOUSE SCRATCH
+   MOUSE AND TOUCH SCRATCHING
 ========================================== */
 
-function rub(e) {
+function rub(e){
 
-  if (
-    phase !== "ready" ||
-    !receipt ||
-    active !== e.pointerId
-  ) {
-
+  if(
+    phase!=="ready"||
+    !receipt||
+    active!==e.pointerId
+  ){
     return;
-
   }
 
-  const b = foil.getBoundingClientRect();
+  const b=foil.getBoundingClientRect();
 
-  const x =
-    (e.clientX - b.left) * 344 / b.width;
+  const x=(e.clientX-b.left)*
+    344/b.width;
 
-  const y =
-    (e.clientY - b.top) * 196 / b.height;
+  const y=(e.clientY-b.top)*
+    196/b.height;
 
-  const p = last || { x, y };
+  const p=last||{x,y};
 
-  const dx = x - p.x;
+  const dx=x-p.x;
 
-  const dy = y - p.y;
+  const dy=y-p.y;
 
   eraser.beginPath();
 
-  eraser.moveTo(p.x, p.y);
+  eraser.moveTo(
+    p.x,
+    p.y
+  );
 
-  eraser.lineTo(x, y);
+  eraser.lineTo(x,y);
 
   eraser.stroke();
 
   eraser.beginPath();
 
-  eraser.arc(x, y, 22, 0, TAU);
+  eraser.arc(
+    x,y,22,0,TAU
+  );
 
   eraser.fill();
 
-  for (const c of cells) {
+  for(const c of cells){
 
-    if (c.hit) {
-      continue;
-    }
+    if(c.hit)continue;
 
-    const u = sat(
+    const u=sat(
 
       (
-        (c.x - p.x) * dx +
-        (c.y - p.y) * dy
-      ) /
+        (c.x-p.x)*dx+
+        (c.y-p.y)*dy
+      )/
 
-      (
-        dx * dx +
-        dy * dy ||
-        1
-      )
+      (dx*dx+dy*dy||1)
 
     );
 
-    if (
+    if(
 
-      (c.x - p.x - u * dx) ** 2 +
+      (c.x-p.x-u*dx)**2+
 
-      (c.y - p.y - u * dy) ** 2 <= 484
+      (c.y-p.y-u*dy)**2<=484
 
-    ) {
+    ){
 
-      c.hit = true;
+      c.hit=true;
 
       removed++;
 
@@ -4936,40 +4818,32 @@ function rub(e) {
 
   }
 
-  last = { x, y };
+  last={x,y};
 
-  moveAt = performance.now();
+  moveAt=performance.now();
 
   wake();
 
-  if (removed > cells.length * .30) {
+  /* REVEAL AFTER 30% SCRATCH */
 
+  if(removed>cells.length*.30)
     reveal();
-
-  }
 
 }
 
+foil.onpointerdown=e=>{
 
-foil.onpointerdown = e => {
-
-  if (
-
-    phase !== "ready" ||
-
-    active !== null ||
-
-    e.button !== 0
-
-  ) {
-
+  if(
+    phase!=="ready"||
+    active!==null||
+    e.button!==0
+  ){
     return;
-
   }
 
-  active = e.pointerId;
+  active=e.pointerId;
 
-  last = null;
+  last=null;
 
   foil.setPointerCapture(active);
 
@@ -4977,17 +4851,15 @@ foil.onpointerdown = e => {
 
 };
 
+foil.onpointermove=rub;
 
-foil.onpointermove = rub;
+foil.onlostpointercapture=
+foil.onpointerup=
+foil.onpointercancel=e=>{
 
+  if(active===e.pointerId){
 
-foil.onlostpointercapture =
-foil.onpointerup =
-foil.onpointercancel = e => {
-
-  if (active === e.pointerId) {
-
-    active = last = null;
+    active=last=null;
 
     wake();
 
@@ -4995,83 +4867,59 @@ foil.onpointercancel = e => {
 
 };
 
+foil.onclick=e=>{
 
-foil.onclick = e => {
-
-  if (e.detail === 0) {
-
+  if(e.detail===0)
     reveal();
-
-  }
 
 };
 
-
 return {
-
   start,
-
   confirm,
-
   stop
-
 };
 
 })();
 
-
 /* ==========================================
-   FINAL FORM SUBMISSION
+   FORM SUBMISSION
 ========================================== */
 
-form.onsubmit = async e => {
+form.onsubmit=async e=>{
 
   e.preventDefault();
 
-  if (busy || receipt || blocked) {
-
+  if(busy||receipt||blocked)
     return;
 
-  }
+  const customer=$("customer").value.trim();
 
-  const customer = $("customer")
-    .value
-    .trim();
+  const serial=key(sn.value);
 
-  const serial = key(sn.value);
-
-
-  /* CUSTOMER VALIDATION */
-
-  if (!/^\p{L}/u.test(customer)) {
+  if(!/^\p{L}/u.test(customer)){
 
     $("customer").focus();
 
-    msg.textContent =
+    msg.textContent=
       "Enter customer name.";
 
     return;
 
   }
 
+  if(!(+$("amount").value>0)){
 
-  /* AMOUNT VALIDATION */
-
-  if (!(Number($("amount").value) > 0)) {
-
-    msg.textContent =
+    msg.textContent=
       "Check the bill amount.";
 
     return;
 
   }
 
+  if(!invoice){
 
-  /* PHOTO VALIDATION */
-
-  if (!invoice) {
-
-    msg.textContent =
+    msg.textContent=
       "Please upload the bill photo.";
 
     $("take").focus();
@@ -5080,10 +4928,7 @@ form.onsubmit = async e => {
 
   }
 
-
-  /* MANDATORY SERIAL */
-
-  if (!validID(serial)) {
+  if(!validID(serial)){
 
     sn.focus();
 
@@ -5092,31 +4937,28 @@ form.onsubmit = async e => {
       statusLine,
 
       serial
-        ? "Check the serial format."
-        : "Scan or enter the IMEI / serial number."
+        ?"Check the serial format."
+        :"Scan or enter the IMEI / serial number."
 
     );
 
   }
 
+  const data={
 
-  /* REQUEST DATA */
-
-  const data = {
-
-    action: "submit",
+    action:"submit",
 
     rid,
 
     customer,
 
-    mobile: $("mobile").value,
+    mobile:$("mobile").value,
 
-    amount: $("amount").value,
+    amount:$("amount").value,
 
     serial,
 
-    dealerMobile: dealer.value.trim(),
+    dealerMobile:dealer.value.trim(),
 
     invoice
 
@@ -5126,58 +4968,45 @@ form.onsubmit = async e => {
 
   version++;
 
-  msg.textContent = "";
+  msg.textContent="";
 
   lock(true);
 
-  try {
+  try{
 
-
-    /* START ANIMATION IMMEDIATELY */
+    /* INSTANT LOADING ANIMATION */
 
     Shuffle.start();
 
+    /* SAVE ENTRY IN GOOGLE SHEET */
 
-    /* WAIT FOR GOOGLE SHEET RESPONSE */
+    const r=await api(data);
 
-    const r = await api(data);
+    /* DUPLICATE OR VALIDATION ERROR */
 
-
-    /* HANDLE FAILED ENTRY */
-
-    if (!valid(r)) {
+    if(!valid(r)){
 
       Shuffle.stop();
 
       showCard(false);
 
-      if (r?.tag === "DUPLICATE") {
-
+      if(r?.tag==="DUPLICATE")
         return problem(r);
 
-      }
-
-      msg.textContent =
-        r?.error ||
+      msg.textContent=r?.error||
         "Save not confirmed. Retry without changing details.";
 
       msg.scrollIntoView({
-
-        block: "nearest"
-
+        block:"nearest"
       });
 
       return;
 
     }
 
-
-    /* DATABASE SUCCESS */
+    /* CONFIRMED ENTRY */
 
     Shuffle.confirm(r);
-
-
-    /* CLEAR PRIVATE FORM INFORMATION */
 
     form.reset();
 
@@ -5187,7 +5016,7 @@ form.onsubmit = async e => {
 
     clearBill();
 
-  } finally {
+  }finally{
 
     lock(false);
 
@@ -5195,18 +5024,17 @@ form.onsubmit = async e => {
 
 };
 
-
 /* ==========================================
-   RESTORE COUPON AFTER PAGE REFRESH
+   RESTORE COUPON AFTER MANUAL REFRESH
 ========================================== */
 
-try {
+try{
 
-  const saved = JSON.parse(
+  const saved=JSON.parse(
     sessionStorage.getItem(KEY)
   );
 
-  if (valid(saved?.receipt)) {
+  if(valid(saved?.receipt)){
 
     Shuffle.confirm(
 
@@ -5214,17 +5042,15 @@ try {
 
       true,
 
-      saved.cleared === true
+      saved.cleared===true
 
     );
 
   }
 
-} catch {}
-
+}catch{}
 
 </script>
 
 </body>
-
 </html>
