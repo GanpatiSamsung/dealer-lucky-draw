@@ -706,7 +706,7 @@ function ledArtwork(src, w, h) {
       image.naturalHeight === h ? image : null
   };
 }
-const iceBase = ledArtwork(iceBackgroundData(), 1254, 1254);
+const iceBase = ledArtwork("./led-ice.webp", 1254, 1254);
 const iceNumbers = ledArtwork(iceDigitsData(), 1774, 887);
 async function iceReady() {
   // The files start loading while the user fills the form.
